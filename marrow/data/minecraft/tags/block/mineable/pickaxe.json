@@ -8,6 +8,11 @@
     "yajusenpai:yjnium_block",
     "yajusenpai:raw_yjnium_block",
     "yajusenpai:yajusenpai_block",
-    "yajusenpai:raw_yajusenpai_block"
+    "yajusenpai:raw_yajusenpai_block",
+    "yajusenpai:yj_stone",
+    "yajusenpai:yj_deepslate",
+    "yajusenpai:bb",
+    "yajusenpai:gb",
+    "yajusenpai:rb"
   ]
 }

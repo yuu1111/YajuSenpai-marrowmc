@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "yajusenpai:block/yj_deepslate",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "yajusenpai:block/yj_deepslate"
+    },
+    "axis=z": {
+      "model": "yajusenpai:block/yj_deepslate",
+      "x": 90
+    }
+  }
+}

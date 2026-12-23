@@ -53,15 +53,27 @@ priv fn block_item() -> content.ItemDef {
     item
 }
 
-priv fn pickaxe(durability: u32, speed: f32, damage: f32, tier: u8, enchantability: u16) -> content.ItemDef {
+priv fn tool(durability: u32, damage: f32, attack_speed: f32, enchantability: u16, speed: f32, tier: u8) -> content.ItemDef {
     let item: content.ItemDef = material()
     item.max_stack = 1u16
     item.durability = durability
     item.category = content.ITEM_TOOL
     item.attack_dmg = damage
-    item.attack_speed = -2.8f32
+    item.attack_speed = attack_speed
     item.mining_speed = speed
     item.harvest_tier = tier
+    item.enchantability = enchantability
+    item
+}
+
+priv fn armor(slot: u8, durability: u32, defense: f32, toughness: f32, enchantability: u16) -> content.ItemDef {
+    let item: content.ItemDef = material()
+    item.max_stack = 1u16
+    item.durability = durability
+    item.category = content.ITEM_ARMOR
+    item.armor_slot = slot
+    item.armor_pts = defense
+    item.toughness = toughness
     item.enchantability = enchantability
     item
 }
@@ -93,8 +105,6 @@ pub fn build_yajusenpai_mcnt_clot() -> Vec<u8> {
         content.ContentPackBuilder.add_block(mut definitions, "yajusenpai", id, mineral_block(3.0f32, 3.0f32))
         content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", id, block_item())
     }
-    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_pickaxe", pickaxe(250u32, 6.0f32, 3.0f32, 2u8, 14u16))
-    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_pickaxe", pickaxe(1919u32, 8.1f32, 4.0f32, 3u8, 19u16))
     let storage: [str; 4] = [
         "yjnium_block", "raw_yjnium_block", "yajusenpai_block", "raw_yajusenpai_block",
     ]
@@ -104,7 +114,24 @@ pub fn build_yajusenpai_mcnt_clot() -> Vec<u8> {
     }
     content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_sword", sword(250u32, 5.0f32, 14u16))
     content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_sword", sword(1919u32, 6.0f32, 19u16))
-    let entry_count: u32 = ids.len().to_u32() + (ores.len() + storage.len()).to_u32() * 2u32 + 4u32
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_pickaxe", tool(250u32, 3.0f32, -2.8f32, 14u16, 6.0f32, 2u8))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_axe", tool(250u32, 8.0f32, -3.1f32, 14u16, 0.0f32, 0u8))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_shovel", tool(250u32, 3.5f32, -3.0f32, 14u16, 0.0f32, 0u8))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_hoe", tool(250u32, 0.0f32, -1.0f32, 14u16, 0.0f32, 0u8))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_helmet", armor(content.ARMOR_HEAD, 165u32, 2.0f32, 1.4f32, 9u16))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_chestplate", armor(content.ARMOR_CHEST, 240u32, 10.0f32, 1.4f32, 9u16))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_leggings", armor(content.ARMOR_LEGS, 225u32, 5.0f32, 1.4f32, 9u16))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_boots", armor(content.ARMOR_FEET, 195u32, 2.0f32, 1.4f32, 9u16))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_pickaxe", tool(1919u32, 4.0f32, -2.8f32, 19u16, 8.1f32, 3u8))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_axe", tool(1919u32, 9.0f32, -3.1f32, 19u16, 0.0f32, 0u8))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_shovel", tool(1919u32, 4.5f32, -3.0f32, 19u16, 0.0f32, 0u8))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_hoe", tool(1919u32, 2.0f32, -1.0f32, 19u16, 0.0f32, 0u8))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_helmet", armor(content.ARMOR_HEAD, 165u32, 3.0f32, 1.9f32, 10u16))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_chestplate", armor(content.ARMOR_CHEST, 240u32, 8.0f32, 1.9f32, 10u16))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_leggings", armor(content.ARMOR_LEGS, 225u32, 6.0f32, 1.9f32, 10u16))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_boots", armor(content.ARMOR_FEET, 195u32, 3.0f32, 1.9f32, 10u16))
+    register_building(mut definitions, block_item())
+    let entry_count: u32 = ids.len().to_u32() + (ores.len() + storage.len()).to_u32() * 2u32 + 18u32 + BUILDING_ENTRY_COUNT
     let mcnt: Vec<u8> = content.ContentPackBuilder.finish(move definitions)
     let clot: pack.ClotBuilder = pack.ClotBuilder.new()
     let _: u32 = clot.add_mod("yajusenpai", "0.1.0", 2u8, 0u64, 0u64)

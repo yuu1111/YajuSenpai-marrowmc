@@ -28,7 +28,11 @@ try {
             $relative = "textures/$($Matches[1]).png"
             $destination = Join-Path $vanillaAssets $relative
             New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
-            Copy-Item -LiteralPath (Join-Path $originalAssets $relative) -Destination $destination
+            $source = Join-Path $originalAssets $relative
+            Copy-Item -LiteralPath $source -Destination $destination
+            if (Test-Path -LiteralPath "$source.mcmeta") {
+                Copy-Item -LiteralPath "$source.mcmeta" -Destination "$destination.mcmeta"
+            }
         }
     }
     $inputDir = $mod

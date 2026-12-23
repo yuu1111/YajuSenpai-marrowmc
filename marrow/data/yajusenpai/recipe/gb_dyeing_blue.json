@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "BAB",
+    "BBB"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:green_dye"
+    },
+    "B": {
+      "item": "yajusenpai:bb"
+    }
+  },
+  "result": {
+    "id": "yajusenpai:gb",
+    "count": 8
+  }
+}

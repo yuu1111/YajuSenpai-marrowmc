@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "yajusenpai:yj_logs"
+    }
+  ],
+  "result": {
+    "id": "yajusenpai:yj_planks",
+    "count": 4
+  }
+}

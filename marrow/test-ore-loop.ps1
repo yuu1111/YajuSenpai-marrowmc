@@ -28,7 +28,8 @@ if ($worlds.Count -ne 1) { throw "Could not identify disposable test world" }
 $log = Join-Path $worlds[0].FullName "logs/latest.log"
 $required = @("yjnium_raw_hotbar", "yjnium_smelt", "yjnium_craft",
     "yajusenpai_raw_hotbar", "yajusenpai_smelt", "yajusenpai_craft", "mined_block", "mined_drop",
-    "pack_raw", "unpack_raw", "pack_ingot", "unpack_ingot", "unpack_nugget", "pack_nugget", "sword")
+    "pack_raw", "unpack_raw", "pack_ingot", "unpack_ingot", "unpack_nugget", "pack_nugget", "sword",
+    "axe_crafted", "axe_used", "armor_crafted", "armor_in_hand", "armor_slot", "armor_stat", "planks_crafted", "log_axis", "planks_placed")
 foreach ($marker in $required) {
     $pattern = [regex]::Escape("[Server thread/INFO]:") + ".*" + [regex]::Escape("[Server] YJPASS_$marker") + "$"
     if (-not (Select-String -LiteralPath $log -Pattern $pattern -Quiet)) {

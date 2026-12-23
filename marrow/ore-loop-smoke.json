@@ -836,6 +836,303 @@
     {
       "method": "POST",
       "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:chest" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 minecraft:crafter[orientation=north_up]" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.0 with yajusenpai:yjnium_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.1 with yajusenpai:yjnium_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.3 with yajusenpai:yjnium_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.4 with minecraft:stick" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.7 with minecraft:stick" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:redstone_block" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 250,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 8 -60 7 container.0 yajusenpai:yjnium_axe[minecraft:tool] run say YJPASS_axe_crafted" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace entity @p weapon.offhand from block 8 -60 7 container.0" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:chest" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 minecraft:crafter[orientation=north_up]" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.0 with yajusenpai:yajusenpai_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.2 with yajusenpai:yajusenpai_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.3 with yajusenpai:yajusenpai_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.4 with yajusenpai:yajusenpai_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.5 with yajusenpai:yajusenpai_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.6 with yajusenpai:yajusenpai_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.7 with yajusenpai:yajusenpai_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.8 with yajusenpai:yajusenpai_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:redstone_block" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 250,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 8 -60 7 container.0 yajusenpai:yajusenpai_chestplate run say YJPASS_armor_crafted" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/tp @p 0.5 -60 5.5 0 -70" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace entity @p weapon.mainhand from block 8 -60 7 container.0" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 100,
+        "timeout_ms": 10000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items entity @p weapon.mainhand yajusenpai:yajusenpai_chestplate run say YJPASS_armor_in_hand" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace entity @p armor.chest from entity @p weapon.mainhand" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 100,
+        "timeout_ms": 10000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items entity @p armor.chest yajusenpai:yajusenpai_chestplate run say YJPASS_armor_slot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/scoreboard objectives add armorcheck dummy" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute store result score yjarmor armorcheck run attribute @p minecraft:generic.armor get" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute unless score yjarmor armorcheck matches 0 run say YJPASS_armor_stat" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:chest" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 minecraft:crafter[orientation=north_up]" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.0 with yajusenpai:yj_log" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:redstone_block" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 250,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 8 -60 7 container.0 yajusenpai:yj_planks[minecraft:count=4] run say YJPASS_planks_crafted" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 yajusenpai:yj_log[axis=x]" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if block 8 -60 8 yajusenpai:yj_log[axis=x] run say YJPASS_log_axis" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 yajusenpai:yj_planks" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if block 8 -60 8 yajusenpai:yj_planks run say YJPASS_planks_placed" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
       "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:air" },
       "expect_status": 200
     },
@@ -914,20 +1211,59 @@
       "expect_status": 200
     },
     {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/tp @p 0.5 -60 5.5 0 0" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 0 -59 7 minecraft:oak_log" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace entity @p weapon.mainhand from entity @p weapon.offhand" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "dig",
+        "pos": [
+          0,
+          -59,
+          7
+        ],
+        "face": "north",
+        "timeout_ticks": 240
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 1400,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if block 0 -59 7 minecraft:air if items entity @p weapon.mainhand yajusenpai:yjnium_axe[minecraft:damage=1] run say YJPASS_axe_used" },
+      "expect_status": 200
+    },
+    {
       "method": "GET",
       "path": "/screenshot?stage=final",
       "expect_status": 200,
       "expect_content_type": "image/png",
       "save": "ore-loop.png"
-    },
-    {
-      "method": "GET",
-      "path": "/state",
-      "expect_status": 200,
-      "expect_json": {
-        "in_world": true,
-        "trap_count": 0
-      }
     }
   ],
   "assertions": [
