@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "id": "yajusenpai_stonecutter",
+  "title": "YajuSenpai stonecutter",
+  "mc_versions": [
+    "1.21.1"
+  ],
+  "world": {
+    "name": "yajusenpai_stonecutter",
+    "preset": "superflat",
+    "mode": "creative",
+    "cheats": true
+  },
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "state_eq": {
+          "field": "in_world",
+          "value": true
+        },
+        "timeout_ms": 45000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/gamemode survival @p" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/scoreboard objectives add stonecut dummy" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 0 -59 7 minecraft:stonecutter" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/tp @p 0.5 -60 4.5 0 8" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace entity @p hotbar.0 with yajusenpai:yajusenpai_block 2" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 180,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "use_item",
+        "hold_ticks": 3,
+        "timeout_ticks": 100
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 350,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "click",
+        "x": 495,
+        "y": 494,
+        "button": 0,
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 90,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "click",
+        "x": 520,
+        "y": 276,
+        "button": 0,
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 100,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "click",
+        "x": 582,
+        "y": 240,
+        "button": 0,
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 100,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "click",
+        "x": 765,
+        "y": 276,
+        "button": 0,
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 100,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "click",
+        "x": 532,
+        "y": 494,
+        "button": 0,
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 100,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/screenshot?stage=final",
+      "expect_status": 200,
+      "expect_content_type": "image/png",
+      "save": "stonecutter.png"
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "key",
+        "action": "tap",
+        "code": 256
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 180,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items entity @p hotbar.1 yajusenpai:medikara_senpai_block[count=1] run say YJPASS_stonecut_output" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute store result score count stonecut run clear @p yajusenpai:yajusenpai_block 0" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if score count stonecut matches 1 run say YJPASS_stonecut_input" },
+      "expect_status": 200
+    }
+  ],
+  "assertions": [
+    {
+      "type": "screenshot_ok",
+      "file": "stonecutter.png",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "preamble": [
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "splash_done": true,
+        "timeout_ms": 45000
+      },
+      "expect_status": 200
+    }
+  ]
+}

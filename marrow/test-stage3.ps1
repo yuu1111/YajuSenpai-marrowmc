@@ -5,15 +5,18 @@ param(
     [Parameter(Mandatory)][string]$Java,
     [Parameter(Mandatory)][string]$OutputDir,
     [switch]$Provisions,
-    [switch]$Workstations
+    [switch]$Workstations,
+    [switch]$Stonecutter
 )
 
 $ErrorActionPreference = "Stop"
-if ($Provisions -and $Workstations) { throw "Select one smoke scenario" }
+if (@($Provisions, $Workstations, $Stonecutter).Where({ $_ }).Count -gt 1) { throw "Select one smoke scenario" }
 $SetupRoot = (Resolve-Path -LiteralPath $SetupRoot).Path
 $Pack = (Resolve-Path -LiteralPath $Pack).Path
 $OutputDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDir)
-$scenario, $world = if ($Workstations) {
+$scenario, $world = if ($Stonecutter) {
+    "stonecutter-smoke.json", "yajusenpai_stonecutter"
+} elseif ($Workstations) {
     "workstations-smoke.json", "yajusenpai_workstations"
 } elseif ($Provisions) {
     "provisions-smoke.json", "yajusenpai_provisions"
@@ -36,7 +39,9 @@ $worlds = @(Get-ChildItem -LiteralPath $tmp -Directory -Filter $filter | Where-O
 })
 if ($worlds.Count -ne 1) { throw "Could not identify disposable test world" }
 $log = Join-Path $worlds[0].FullName "logs/latest.log"
-$required = if ($Workstations) {
+$required = if ($Stonecutter) {
+    @("stonecut_output", "stonecut_input")
+} elseif ($Workstations) {
     @("smoked", "yjnium_furnace", "yjnium_blast", "yajusenpai_furnace", "yajusenpai_blast")
 } elseif ($Provisions) {
     @("apple_crafted", "potato_crafted", "extended_crafted", "extended_consumed", "extended_effect",
