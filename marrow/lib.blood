@@ -89,6 +89,14 @@ priv fn sword(durability: u32, damage: f32, enchantability: u16) -> content.Item
     item
 }
 
+priv fn food(nutrition: u16, saturation: f32) -> content.ItemDef {
+    let item: content.ItemDef = material()
+    item.category = content.ITEM_FOOD
+    item.nutrition = nutrition
+    item.saturation = saturation
+    item
+}
+
 pub fn build_yajusenpai_mcnt_clot() -> Vec<u8> {
     let ids: [str; 6] = [
         "raw_yjnium", "yjnium_ingot", "yjnium_nugget",
@@ -131,7 +139,12 @@ pub fn build_yajusenpai_mcnt_clot() -> Vec<u8> {
     content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_leggings", armor(content.ARMOR_LEGS, 225u32, 6.0f32, 1.9f32, 10u16))
     content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_boots", armor(content.ARMOR_FEET, 195u32, 3.0f32, 1.9f32, 10u16))
     register_building(mut definitions, block_item())
-    let entry_count: u32 = ids.len().to_u32() + (ores.len() + storage.len()).to_u32() * 2u32 + 18u32 + BUILDING_ENTRY_COUNT
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "apple_inm", food(4u16, 0.3f32))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "potato_senpai", food(1u16, 0.3f32))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "baked_potato_senpai", food(5u16, 0.6f32))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "ice_tea", food(6u16, 1.2f32))
+    register_medikara(mut definitions, block_item())
+    let entry_count: u32 = ids.len().to_u32() + (ores.len() + storage.len()).to_u32() * 2u32 + 18u32 + BUILDING_ENTRY_COUNT + 6u32
     let mcnt: Vec<u8> = content.ContentPackBuilder.finish(move definitions)
     let clot: pack.ClotBuilder = pack.ClotBuilder.new()
     let _: u32 = clot.add_mod("yajusenpai", "0.1.0", 2u8, 0u64, 0u64)

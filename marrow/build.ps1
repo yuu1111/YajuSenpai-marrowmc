@@ -35,6 +35,10 @@ try {
             }
         }
     }
+    $sound = "sounds/medikara/all.ogg"
+    $soundDestination = Join-Path $vanillaAssets $sound
+    New-Item -ItemType Directory -Path (Split-Path -Parent $soundDestination) -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $originalAssets $sound) -Destination $soundDestination
     $inputDir = $mod
     if ($WithPrismMods) {
         $ids = @("vessel", "jei", "bloodstream", "ferrite", "dynamicfps", "badopt", "c2me",

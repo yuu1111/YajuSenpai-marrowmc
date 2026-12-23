@@ -37,5 +37,11 @@
   "block.yajusenpai.yj_deepslate": "YJ Deepslate",
   "block.yajusenpai.bb": "BB",
   "block.yajusenpai.gb": "GB",
-  "block.yajusenpai.rb": "RB"
+  "block.yajusenpai.rb": "RB",
+  "item.yajusenpai.ice_tea": "Ice Tea",
+  "item.yajusenpai.apple_inm": "Apple (Inm)",
+  "item.yajusenpai.potato_senpai": "Potato Senpai",
+  "item.yajusenpai.baked_potato_senpai": "Baked Potato Senpai",
+  "block.yajusenpai.medikara_senpai_block": "Medikara Senpai Block",
+  "yajusenpai.subtitle.medikara.all": "Medikara Senpai"
 }
