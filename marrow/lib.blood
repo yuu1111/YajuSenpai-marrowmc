@@ -1,0 +1,93 @@
+namespace yajusenpai
+
+priv fn material() -> content.ItemDef {
+    content.ItemDef {
+        id_hash: 0u64
+        name_off: 0u32
+        name_len: 0u32
+        max_stack: 64u16
+        durability: 0u32
+        rarity: content.RARITY_COMMON
+        category: content.ITEM_PLAIN
+        attack_dmg: 0.0f32
+        attack_speed: 0.0f32
+        mining_speed: 0.0f32
+        harvest_tier: 0u8
+        enchantability: 0u16
+        armor_slot: content.ARMOR_NONE
+        armor_pts: 0.0f32
+        toughness: 0.0f32
+        knockback_res: 0.0f32
+        energy_cap: 0u64
+        nutrition: 0u16
+        saturation: 0.0f32
+        flags: 0u32
+        block_id: 0u32
+        model_id: 0u32
+        tab_id: 0u32
+    }
+}
+
+priv fn ore() -> content.BlockDef {
+    content.BlockDef {
+        id_hash: 0u64
+        name_off: 0u32
+        name_len: 0u32
+        hardness: 3.0f32
+        blast_res: 3.0f32
+        light_level: 0u8
+        min_tool_tier: 1u8
+        tool_kind_mask: content.TOOL_PICKAXE
+        render_layer: content.RENDER_SOLID
+        flags: content.BLK_REQUIRES_TOOL | content.BLK_OPAQUE | content.BLK_TICKLESS
+        state_bits: 0u16
+        model_id: 0u32
+        loot_table_id: 0u32
+        map_color: 0x707070FFu32
+    }
+}
+
+priv fn ore_item() -> content.ItemDef {
+    let item: content.ItemDef = material()
+    item.category = content.ITEM_BLOCK_ITEM
+    item
+}
+
+priv fn pickaxe(durability: u32, speed: f32, damage: f32, tier: u8, enchantability: u16) -> content.ItemDef {
+    let item: content.ItemDef = material()
+    item.max_stack = 1u16
+    item.durability = durability
+    item.category = content.ITEM_TOOL
+    item.attack_dmg = damage
+    item.attack_speed = -2.8f32
+    item.mining_speed = speed
+    item.harvest_tier = tier
+    item.enchantability = enchantability
+    item
+}
+
+pub fn build_yajusenpai_mcnt_clot() -> Vec<u8> {
+    let ids: [str; 6] = [
+        "raw_yjnium", "yjnium_ingot", "yjnium_nugget",
+        "raw_yajusenpai", "yajusenpai_ingot", "yajusenpai_nugget",
+    ]
+    let definitions: content.ContentPackBuilder = content.ContentPackBuilder.new()
+    for id in ids {
+        content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", id, material())
+    }
+    let ores: [str; 4] = [
+        "yjnium_ore", "deepslate_yjnium_ore", "yajusenpai_ore", "deepslate_yajusenpai_ore",
+    ]
+    for id in ores {
+        content.ContentPackBuilder.add_block(mut definitions, "yajusenpai", id, ore())
+        content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", id, ore_item())
+    }
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_pickaxe", pickaxe(250u32, 6.0f32, 3.0f32, 2u8, 14u16))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_pickaxe", pickaxe(1919u32, 8.1f32, 4.0f32, 3u8, 19u16))
+    let mcnt: Vec<u8> = content.ContentPackBuilder.finish(move definitions)
+    let clot: pack.ClotBuilder = pack.ClotBuilder.new()
+    let _: u32 = clot.add_mod("yajusenpai", "0.1.0", 2u8, 0u64, 0u64)
+    clot.set_topo_order([0u16])
+    clot.set_section_bytes(pack.SECT_CONTENT_DEFS, ids.len().to_u32() + ores.len().to_u32() * 2u32 + 2u32, mcnt.view_of())
+    clot.finish()
+}

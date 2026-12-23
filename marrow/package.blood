@@ -1,0 +1,9 @@
+Package {
+    name: "yajusenpai"
+    caps: []
+    unloaded: ["marrow.blood"]
+    deps: [
+        Dep { name: "content", caps: [] },
+        Dep { name: "pack", caps: [] },
+    ]
+}

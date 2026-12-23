@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "yajusenpai_materials",
+  "title": "YajuSenpai material smoke",
+  "mc_versions": [
+    "1.21.1"
+  ],
+  "mods": [
+    "yajusenpai"
+  ],
+  "viewport": [
+    960,
+    540
+  ],
+  "gui_scale": 2,
+  "world": {
+    "name": "yajusenpai_materials",
+    "preset": "superflat",
+    "mode": "creative",
+    "cheats": true
+  },
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "splash_done": true,
+        "timeout_ms": 45000
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "state_eq": {
+          "field": "in_world",
+          "value": true
+        },
+        "timeout_ms": 45000
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "give",
+        "id": "yajusenpai:yjnium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "select_hotbar",
+        "slot": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 5
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/screenshot?stage=final",
+      "expect_status": 200,
+      "expect_content_type": "image/png",
+      "save": "yjnium-ingot-in-world.png"
+    },
+    {
+      "method": "GET",
+      "path": "/state",
+      "expect_status": 200,
+      "expect_json": {
+        "in_world": true,
+        "trap_count": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "quit"
+      },
+      "expect_exit_code": 0,
+      "max_exit_ms": 15000
+    }
+  ],
+  "assertions": [
+    {
+      "type": "screenshot_ok",
+      "file": "yjnium-ingot-in-world.png",
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}
