@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "yajusenpai:yajusenpai_block"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "yajusenpai:medikara_senpai_block_stonecutting",
+      "yajusenpai:yajusenpai_ingot_from_block",
+      "yajusenpai:yajusenpai_ikisugi_block_stonecutting",
+      "yajusenpai:gomanetsu_senpai_block_stonecutting",
+      "yajusenpai:ennui_senpai_block_stonecutting",
+      "yajusenpai:nehan_senpai_block_stonecutting",
+      "yajusenpai:shitarigao_senpai_block_stonecutting",
+      "yajusenpai:imdkuj_senpai_block_stonecutting",
+      "yajusenpai:kunekune_senpai_block_stonecutting",
+      "yajusenpai:szkfk_senpai_block_stonecutting",
+      "yajusenpai:ccclktjm_senpai_block_stonecutting",
+      "yajusenpai:cwcwtd_senpai_block_stonecutting",
+      "yajusenpai:intlngtm_senpai_block_stonecutting"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "yajusenpai:yajusenpai_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "yajusenpai:yajusenpai_axe",
+      "yajusenpai:yajusenpai_block",
+      "yajusenpai:yajusenpai_boots",
+      "yajusenpai:yajusenpai_chestplate",
+      "yajusenpai:yajusenpai_helmet",
+      "yajusenpai:yajusenpai_hoe",
+      "yajusenpai:yajusenpai_leggings",
+      "yajusenpai:yajusenpai_nugget_from_ingot",
+      "yajusenpai:yajusenpai_pickaxe",
+      "yajusenpai:yajusenpai_shovel",
+      "yajusenpai:yajusenpai_sword"
+    ]
+  }
+}

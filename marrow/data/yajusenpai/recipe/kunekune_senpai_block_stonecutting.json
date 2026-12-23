@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "yajusenpai:yajusenpai_block"
+  },
+  "result": {
+    "id": "yajusenpai:kunekune_senpai_block",
+    "count": 1
+  }
+}

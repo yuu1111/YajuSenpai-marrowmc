@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:red_dye"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "yajusenpai:rb",
+      "yajusenpai:rb_dyeing_blue",
+      "yajusenpai:rb_dyeing_green"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "yajusenpai:raw_yajusenpai"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "yajusenpai:raw_yajusenpai_block",
+      "yajusenpai:yajusenpai_ingot_from_raw_blasting",
+      "yajusenpai:yajusenpai_ingot_from_raw_smelting"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": [
+    {
+      "item": "yajusenpai:yjnium_ore"
+    },
+    {
+      "item": "yajusenpai:deepslate_yjnium_ore"
+    }
+  ],
+  "result": {
+    "id": "yajusenpai:yjnium_ingot",
+    "count": 1
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

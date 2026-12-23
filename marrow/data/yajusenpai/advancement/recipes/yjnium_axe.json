@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "yajusenpai:yjnium_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "yajusenpai:yjnium_axe",
+      "yajusenpai:yjnium_block",
+      "yajusenpai:yjnium_boots",
+      "yajusenpai:yjnium_chestplate",
+      "yajusenpai:yjnium_helmet",
+      "yajusenpai:yjnium_hoe",
+      "yajusenpai:yjnium_leggings",
+      "yajusenpai:yjnium_nugget_from_ingot",
+      "yajusenpai:yjnium_pickaxe",
+      "yajusenpai:yjnium_shovel",
+      "yajusenpai:yjnium_sword"
+    ]
+  }
+}

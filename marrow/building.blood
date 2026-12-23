@@ -1,6 +1,6 @@
 namespace yajusenpai
 
-priv const BUILDING_ENTRY_COUNT: u32 = 16u32
+priv const BUILDING_ENTRY_COUNT: u32 = 38u32
 
 priv fn building_block(hardness: f32, blast_res: f32, map_color: u32, light_level: u8, tool: u16, states: u16, requires_tool: bool) -> content.BlockDef {
     let flags: u32 = content.BLK_OPAQUE | content.BLK_TICKLESS
@@ -33,6 +33,17 @@ priv fn add_building_block(mut definitions: content.ContentPackBuilder, id: str,
 }
 
 priv fn register_building(mut definitions: content.ContentPackBuilder, item: content.ItemDef) {
+    add_building_block(mut definitions, "yajusenpai_ikisugi_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
+    add_building_block(mut definitions, "gomanetsu_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
+    add_building_block(mut definitions, "ennui_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
+    add_building_block(mut definitions, "nehan_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
+    add_building_block(mut definitions, "shitarigao_senpai_block", building_block(1.0f32, 10.0f32, 0x334CB2FFu32, 0u8, 0u16, 0u16, false), item)
+    add_building_block(mut definitions, "imdkuj_senpai_block", building_block(1.0f32, 10.0f32, 0x993333FFu32, 0u8, 0u16, 0u16, false), item)
+    add_building_block(mut definitions, "kunekune_senpai_block", building_block(1.0f32, 10.0f32, 0x334CB2FFu32, 0u8, 0u16, 0u16, false), item)
+    add_building_block(mut definitions, "szkfk_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
+    add_building_block(mut definitions, "ccclktjm_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
+    add_building_block(mut definitions, "cwcwtd_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
+    add_building_block(mut definitions, "intlngtm_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
     add_building_block(mut definitions, "yj_dirt", building_block(0.5f32, 0.5f32, 0x8F7748FFu32, 0u8, content.TOOL_SHOVEL, 0u16, false), item)
     add_building_block(mut definitions, "yj_log", building_block(2.0f32, 2.0f32, 0x8F7748FFu32, 0u8, content.TOOL_AXE, content.STATE_AXIS, false), item)
     add_building_block(mut definitions, "yj_planks", building_block(2.0f32, 3.0f32, 0x664C33FFu32, 0u8, content.TOOL_AXE, 0u16, false), item)

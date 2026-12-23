@@ -7,15 +7,18 @@ param(
     [switch]$Provisions,
     [switch]$Workstations,
     [switch]$Stonecutter,
-    [switch]$HousePreview
+    [switch]$HousePreview,
+    [switch]$RecipeBook
 )
 
 $ErrorActionPreference = "Stop"
-if (@($Provisions, $Workstations, $Stonecutter, $HousePreview).Where({ $_ }).Count -gt 1) { throw "Select one smoke scenario" }
+if (@($Provisions, $Workstations, $Stonecutter, $HousePreview, $RecipeBook).Where({ $_ }).Count -gt 1) { throw "Select one smoke scenario" }
 $SetupRoot = (Resolve-Path -LiteralPath $SetupRoot).Path
 $Pack = (Resolve-Path -LiteralPath $Pack).Path
 $OutputDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDir)
-$scenario, $world = if ($HousePreview) {
+$scenario, $world = if ($RecipeBook) {
+    "recipebook-smoke.json", "yajusenpai_recipebook"
+} elseif ($HousePreview) {
     "house-preview-smoke.json", "yajusenpai_house_preview"
 } elseif ($Stonecutter) {
     "stonecutter-smoke.json", "yajusenpai_stonecutter"
@@ -42,10 +45,13 @@ $worlds = @(Get-ChildItem -LiteralPath $tmp -Directory -Filter $filter | Where-O
 })
 if ($worlds.Count -ne 1) { throw "Could not identify disposable test world" }
 $log = Join-Path $worlds[0].FullName "logs/latest.log"
-$required = if ($HousePreview) {
+$required = if ($RecipeBook) {
+    @("book_initial", "book_tools", "book_tea", "book_has_recipes",
+        "ore_direct_0", "ore_direct_1", "ore_direct_2", "ore_direct_3", "beacon_base", "beacon_payment", "cluster_tag")
+} elseif ($HousePreview) {
     @("house_empty", "house_placed", "house_safe", "house_door", "house_dirt", "house_loot")
 } elseif ($Stonecutter) {
-    @("stonecut_output", "stonecut_input")
+    @("stonecut_output", "stonecut_input", "face_placed", "face_drop")
 } elseif ($Workstations) {
     @("smoked", "yjnium_furnace", "yjnium_blast", "yajusenpai_furnace", "yajusenpai_blast")
 } elseif ($Provisions) {

@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "yajusenpai:yajusenpai_ore"
+          }
+        ]
+      }
+    },
+    "has_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "yajusenpai:deepslate_yajusenpai_ore"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0",
+      "has_1"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "yajusenpai:yajusenpai_ingot_from_ore_smelting",
+      "yajusenpai:yajusenpai_ingot_from_ore_blasting"
+    ]
+  }
+}

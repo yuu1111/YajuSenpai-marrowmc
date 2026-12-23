@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "yajusenpai:potato_senpai"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_0"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "yajusenpai:baked_potato_senpai",
+      "yajusenpai:baked_potato_senpai_from_smoking"
+    ]
+  }
+}
