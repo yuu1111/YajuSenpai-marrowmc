@@ -27,6 +27,12 @@ pwsh -File ./marrow/build.ps1 -SetupRoot C:/Dev/Portable/MarrowMC-Setup -Output 
 
 Vessel・JEI・Bloodstream と同梱する場合は `-WithPrismMods` を加える
 
+## 野獣邸プレビュー
+
+チートを有効にした検証用ワールドで `/place template yajusenpai:yj_house_preview ~ ~ ~` を実行すると、27×29×35 ブロックの野獣邸を手動で置ける
+範囲内の既存ブロックを上書きするため、空き地か新規ワールドを使う
+専用設備は [TODO](../TODO.md) の仮置きに置き換えている 自然生成やポータル移動は行わない
+
 ## 動作確認
 
 検証用ワールドでチートを有効にして `/give @s yajusenpai:yjnium_ingot` を実行し、手に持ったときの名前とアイコンを確認する

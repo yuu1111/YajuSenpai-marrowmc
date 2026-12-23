@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "id": "yajusenpai_house_preview",
+  "title": "YajuSenpai house preview placement",
+  "mc_versions": [
+    "1.21.1"
+  ],
+  "world": {
+    "name": "yajusenpai_house_preview",
+    "preset": "superflat",
+    "mode": "creative",
+    "cheats": true
+  },
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "state_eq": {
+          "field": "in_world",
+          "value": true
+        },
+        "timeout_ms": 45000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/tp @p 10 -40 10" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 400,
+        "timeout_ms": 15000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute unless block 1 -49 1 minecraft:polished_granite unless block 5 -42 5 minecraft:chest run say YJPASS_house_empty" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/place template yajusenpai:yj_house_preview 0 -60 0" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 950,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if block 1 -49 1 minecraft:polished_granite if block 5 -42 5 minecraft:chest run say YJPASS_house_placed" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if block 13 -59 18 minecraft:red_terracotta if block 8 -59 20 minecraft:white_wool if block 5 -48 28 minecraft:purple_stained_glass run say YJPASS_house_safe" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if block 11 -53 5 minecraft:oak_door[half=lower] if block 11 -52 5 minecraft:oak_door[half=upper] run say YJPASS_house_door" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if block 4 -48 27 yajusenpai:yj_dirt run say YJPASS_house_dirt" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 5 -42 5 container.13 minecraft:paper run say YJPASS_house_loot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/tp @p 12 -30 -10 0 19" },
+      "expect_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/screenshot?stage=final",
+      "expect_status": 200,
+      "expect_content_type": "image/png",
+      "save": "house.png"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "screenshot_ok",
+      "file": "house.png",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "preamble": [
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "splash_done": true,
+        "timeout_ms": 45000
+      },
+      "expect_status": 200
+    }
+  ]
+}

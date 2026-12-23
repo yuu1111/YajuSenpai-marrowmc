@@ -6,15 +6,18 @@ param(
     [Parameter(Mandatory)][string]$OutputDir,
     [switch]$Provisions,
     [switch]$Workstations,
-    [switch]$Stonecutter
+    [switch]$Stonecutter,
+    [switch]$HousePreview
 )
 
 $ErrorActionPreference = "Stop"
-if (@($Provisions, $Workstations, $Stonecutter).Where({ $_ }).Count -gt 1) { throw "Select one smoke scenario" }
+if (@($Provisions, $Workstations, $Stonecutter, $HousePreview).Where({ $_ }).Count -gt 1) { throw "Select one smoke scenario" }
 $SetupRoot = (Resolve-Path -LiteralPath $SetupRoot).Path
 $Pack = (Resolve-Path -LiteralPath $Pack).Path
 $OutputDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDir)
-$scenario, $world = if ($Stonecutter) {
+$scenario, $world = if ($HousePreview) {
+    "house-preview-smoke.json", "yajusenpai_house_preview"
+} elseif ($Stonecutter) {
     "stonecutter-smoke.json", "yajusenpai_stonecutter"
 } elseif ($Workstations) {
     "workstations-smoke.json", "yajusenpai_workstations"
@@ -39,7 +42,9 @@ $worlds = @(Get-ChildItem -LiteralPath $tmp -Directory -Filter $filter | Where-O
 })
 if ($worlds.Count -ne 1) { throw "Could not identify disposable test world" }
 $log = Join-Path $worlds[0].FullName "logs/latest.log"
-$required = if ($Stonecutter) {
+$required = if ($HousePreview) {
+    @("house_empty", "house_placed", "house_safe", "house_door", "house_dirt", "house_loot")
+} elseif ($Stonecutter) {
     @("stonecut_output", "stonecut_input")
 } elseif ($Workstations) {
     @("smoked", "yjnium_furnace", "yjnium_blast", "yajusenpai_furnace", "yajusenpai_blast")
