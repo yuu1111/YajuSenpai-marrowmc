@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "id": "yajusenpai_workstations",
+  "title": "YajuSenpai native cooking and equipment recycling",
+  "mc_versions": [
+    "1.21.1"
+  ],
+  "world": {
+    "name": "yajusenpai_workstations",
+    "preset": "superflat",
+    "mode": "creative",
+    "cheats": true
+  },
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "state_eq": {
+          "field": "in_world",
+          "value": true
+        },
+        "timeout_ms": 45000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/gamerule doMobSpawning false" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/gamemode survival @p" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 3 -60 8 minecraft:smoker" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 3 -60 8 container.0 with yajusenpai:potato_senpai" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 3 -60 8 container.1 with minecraft:coal" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 4 -60 8 minecraft:furnace" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 4 -60 8 container.0 with yajusenpai:yjnium_chestplate" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 4 -60 8 container.1 with minecraft:coal" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 5 -60 8 minecraft:blast_furnace" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 5 -60 8 container.0 with yajusenpai:yjnium_axe" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 5 -60 8 container.1 with minecraft:coal" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 6 -60 8 minecraft:furnace" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 6 -60 8 container.0 with yajusenpai:yajusenpai_hoe" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 6 -60 8 container.1 with minecraft:coal" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 7 -60 8 minecraft:blast_furnace" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 7 -60 8 container.0 with yajusenpai:yajusenpai_helmet" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 7 -60 8 container.1 with minecraft:coal" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/tick sprint 230" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 2200,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 3 -60 8 container.2 yajusenpai:baked_potato_senpai run say YJPASS_smoked" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 4 -60 8 container.2 yajusenpai:yjnium_nugget run say YJPASS_yjnium_furnace" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 5 -60 8 container.2 yajusenpai:yjnium_nugget run say YJPASS_yjnium_blast" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 6 -60 8 container.2 yajusenpai:yajusenpai_nugget run say YJPASS_yajusenpai_furnace" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 7 -60 8 container.2 yajusenpai:yajusenpai_nugget run say YJPASS_yajusenpai_blast" },
+      "expect_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/screenshot?stage=final",
+      "expect_status": 200,
+      "expect_content_type": "image/png",
+      "save": "workstations.png"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "screenshot_ok",
+      "file": "workstations.png",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "preamble": [
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "splash_done": true,
+        "timeout_ms": 45000
+      },
+      "expect_status": 200
+    }
+  ]
+}

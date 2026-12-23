@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": [
+    {
+      "item": "yajusenpai:yajusenpai_pickaxe"
+    },
+    {
+      "item": "yajusenpai:yajusenpai_shovel"
+    },
+    {
+      "item": "yajusenpai:yajusenpai_axe"
+    },
+    {
+      "item": "yajusenpai:yajusenpai_hoe"
+    },
+    {
+      "item": "yajusenpai:yajusenpai_sword"
+    },
+    {
+      "item": "yajusenpai:yajusenpai_helmet"
+    },
+    {
+      "item": "yajusenpai:yajusenpai_chestplate"
+    },
+    {
+      "item": "yajusenpai:yajusenpai_leggings"
+    },
+    {
+      "item": "yajusenpai:yajusenpai_boots"
+    }
+  ],
+  "result": {
+    "id": "yajusenpai:yajusenpai_nugget",
+    "count": 1
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

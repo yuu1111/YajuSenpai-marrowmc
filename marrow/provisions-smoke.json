@@ -1,0 +1,476 @@
+{
+  "version": 1,
+  "id": "yajusenpai_provisions",
+  "title": "YajuSenpai provisions and effect drinks",
+  "mc_versions": [
+    "1.21.1"
+  ],
+  "world": {
+    "name": "yajusenpai_provisions",
+    "preset": "superflat",
+    "mode": "creative",
+    "cheats": true
+  },
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "state_eq": {
+          "field": "in_world",
+          "value": true
+        },
+        "timeout_ms": 45000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/gamerule doMobSpawning false" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/gamerule naturalRegeneration false" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/difficulty normal" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/gamemode survival @p" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/tp @p 0.5 -60 5.5 0 -70" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/scoreboard objectives add provisions dummy" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/scoreboard players set threshold provisions 400" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:chest" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 minecraft:crafter[orientation=north_up]" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.0 with minecraft:apple" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.1 with minecraft:sweet_berries" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:redstone_block" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 250,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 8 -60 7 container.0 yajusenpai:apple_inm run say YJPASS_apple_crafted" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:chest" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 minecraft:crafter[orientation=north_up]" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.0 with minecraft:potato" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.1 with minecraft:wheat_seeds" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:redstone_block" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 250,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 8 -60 7 container.0 yajusenpai:potato_senpai run say YJPASS_potato_crafted" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:chest" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 minecraft:crafter[orientation=north_up]" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.0 with yajusenpai:ice_tea" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.1 with minecraft:redstone" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:redstone_block" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 250,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 8 -60 7 container.0 minecraft:potion[minecraft:potion_contents,minecraft:custom_name] run say YJPASS_extended_crafted" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace entity @p weapon.mainhand from block 8 -60 7 container.0" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 90,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "use_item",
+        "hold_ticks": 48,
+        "timeout_ticks": 180
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 1300,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items entity @p weapon.mainhand minecraft:glass_bottle run say YJPASS_extended_consumed" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute store result score duration provisions run data get entity @p active_effects[0].duration" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if score duration provisions > threshold provisions run say YJPASS_extended_effect" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute store success score slowed provisions run effect clear @p minecraft:slowness" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if score slowed provisions matches 1 run say YJPASS_extended_slowness" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 7 minecraft:chest" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 minecraft:air" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 8 -60 8 minecraft:crafter[orientation=north_up]" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.0 with yajusenpai:ice_tea" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace block 8 -60 8 container.1 with minecraft:glowstone_dust" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 9 -60 8 minecraft:redstone_block" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 250,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items block 8 -60 7 container.0 minecraft:potion[minecraft:potion_contents,minecraft:custom_name] run say YJPASS_strong_crafted" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace entity @p weapon.mainhand from block 8 -60 7 container.0" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 90,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "use_item",
+        "hold_ticks": 48,
+        "timeout_ticks": 180
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 1300,
+        "timeout_ms": 20000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items entity @p weapon.mainhand minecraft:glass_bottle run say YJPASS_strong_consumed" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute store result score dose provisions run data get entity @p active_effects[0].amplifier" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if score dose provisions matches 2 run say YJPASS_strong_effect" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute store success score slowed provisions run effect clear @p minecraft:slowness" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if score slowed provisions matches 1 run say YJPASS_strong_slowness" },
+      "expect_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/screenshot?stage=final",
+      "expect_status": 200,
+      "expect_content_type": "image/png",
+      "save": "provisions.png"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "screenshot_ok",
+      "file": "provisions.png",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "preamble": [
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "splash_done": true,
+        "timeout_ms": 45000
+      },
+      "expect_status": 200
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "yajusenpai:ice_tea"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "result": {
+    "id": "minecraft:potion",
+    "count": 1,
+    "components": {
+      "minecraft:custom_name": "{\"translate\":\"item.yajusenpai.strong_coma_draught\"}",
+      "minecraft:potion_contents": {
+        "custom_color": 8421504,
+        "custom_effects": [
+          {
+            "id": "minecraft:slowness",
+            "duration": 400,
+            "amplifier": 2
+          }
+        ]
+      }
+    }
+  }
+}

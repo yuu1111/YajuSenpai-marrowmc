@@ -3,30 +3,47 @@ param(
     [Parameter(Mandatory)][string]$Pack,
     [Parameter(Mandatory)][string]$Prism,
     [Parameter(Mandatory)][string]$Java,
-    [Parameter(Mandatory)][string]$OutputDir
+    [Parameter(Mandatory)][string]$OutputDir,
+    [switch]$Provisions,
+    [switch]$Workstations
 )
 
 $ErrorActionPreference = "Stop"
+if ($Provisions -and $Workstations) { throw "Select one smoke scenario" }
 $SetupRoot = (Resolve-Path -LiteralPath $SetupRoot).Path
 $Pack = (Resolve-Path -LiteralPath $Pack).Path
 $OutputDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDir)
+$scenario, $world = if ($Workstations) {
+    "workstations-smoke.json", "yajusenpai_workstations"
+} elseif ($Provisions) {
+    "provisions-smoke.json", "yajusenpai_provisions"
+} else {
+    "stage3-smoke.json", "yajusenpai_stage3"
+}
 $tmp = Join-Path $env:TEMP "opencode"
 $filter = "marrow-e2e-1.21.1-*"
 $before = @(Get-ChildItem -LiteralPath $tmp -Directory -Filter $filter -ErrorAction SilentlyContinue | ForEach-Object FullName)
 Push-Location -LiteralPath (Join-Path $SetupRoot "marrow-src")
 try {
-    & (Join-Path $SetupRoot "bin/marrow.exe") mc-driver --mc 1.21.1 --scenario (Join-Path $PSScriptRoot "stage3-smoke.json") `
+    & (Join-Path $SetupRoot "bin/marrow.exe") mc-driver --mc 1.21.1 --scenario (Join-Path $PSScriptRoot $scenario) `
         --prism $Prism --java $Java --clot $Pack --require-runtime --keep-gamedir --out-dir $OutputDir --json
     if ($LASTEXITCODE -ne 0) { throw "Minecraft smoke exited with $LASTEXITCODE" }
 } finally {
     Pop-Location
 }
 $worlds = @(Get-ChildItem -LiteralPath $tmp -Directory -Filter $filter | Where-Object {
-    $_.FullName -notin $before -and (Test-Path -LiteralPath (Join-Path $_.FullName "saves/yajusenpai_stage3"))
+    $_.FullName -notin $before -and (Test-Path -LiteralPath (Join-Path $_.FullName "saves/$world"))
 })
 if ($worlds.Count -ne 1) { throw "Could not identify disposable test world" }
 $log = Join-Path $worlds[0].FullName "logs/latest.log"
-$required = @("tea_crafted", "tea_in_hand", "tea_full_start", "tea_consumed", "tea_effect", "potato_baked", "medikara_placed")
+$required = if ($Workstations) {
+    @("smoked", "yjnium_furnace", "yjnium_blast", "yajusenpai_furnace", "yajusenpai_blast")
+} elseif ($Provisions) {
+    @("apple_crafted", "potato_crafted", "extended_crafted", "extended_consumed", "extended_effect",
+        "extended_slowness", "strong_crafted", "strong_consumed", "strong_effect", "strong_slowness")
+} else {
+    @("tea_crafted", "tea_in_hand", "tea_full_start", "tea_consumed", "tea_effect", "potato_baked", "medikara_placed")
+}
 foreach ($marker in $required) {
     $pattern = [regex]::Escape("[Server thread/INFO]:") + ".*" + [regex]::Escape("[Server] YJPASS_$marker") + "$"
     if (-not (Select-String -LiteralPath $log -Pattern $pattern -Quiet)) {

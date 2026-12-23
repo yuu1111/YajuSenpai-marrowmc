@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "yajusenpai:potato_senpai"
+  },
+  "result": {
+    "id": "yajusenpai:baked_potato_senpai",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}
