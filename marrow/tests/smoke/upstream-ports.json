@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "id": "yajusenpai_upstream_ports",
+  "title": "YajuSenpai plus all Marrow ports",
+  "mc_versions": [
+    "1.21.1"
+  ],
+  "world": {
+    "name": "yajusenpai_upstream_ports",
+    "preset": "superflat",
+    "mode": "creative",
+    "cheats": true
+  },
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "click",
+        "x": 480,
+        "y": 274,
+        "button": 0,
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "state_eq": {
+          "field": "in_world",
+          "value": true
+        },
+        "timeout_ms": 90000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace entity @p hotbar.0 with enderio:alloy_smelter" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items entity @p hotbar.0 enderio:alloy_smelter run say YJPASS_port_item_0" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 3 -59 8 enderio:alloy_smelter" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if block 3 -59 8 enderio:alloy_smelter run say YJPASS_port_block_0" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace entity @p hotbar.1 with laserio:laser_node" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items entity @p hotbar.1 laserio:laser_node run say YJPASS_port_item_1" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 4 -59 8 laserio:laser_node" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if block 4 -59 8 laserio:laser_node run say YJPASS_port_block_1" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace entity @p hotbar.2 with mekanism:metallurgic_infuser" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items entity @p hotbar.2 mekanism:metallurgic_infuser run say YJPASS_port_item_2" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 5 -59 8 mekanism:metallurgic_infuser" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if block 5 -59 8 mekanism:metallurgic_infuser run say YJPASS_port_block_2" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/item replace entity @p hotbar.3 with refinedstorage:grid" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items entity @p hotbar.3 refinedstorage:grid run say YJPASS_port_item_3" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/setblock 6 -59 8 refinedstorage:grid" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if block 6 -59 8 refinedstorage:grid run say YJPASS_port_block_3" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/give @p yajusenpai:yjnium_ingot" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/execute if items entity @p hotbar.* yajusenpai:yjnium_ingot run say YJPASS_yajusenpai_present" },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": { "type": "cmd", "text": "/tp @p 5.0 -58 3.5 0 19" },
+      "expect_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/screenshot?stage=final",
+      "expect_status": 200,
+      "expect_content_type": "image/png",
+      "save": "ports.png"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "screenshot_ok",
+      "file": "ports.png",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "preamble": [
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "splash_done": true,
+        "timeout_ms": 90000
+      },
+      "expect_status": 200
+    }
+  ]
+}

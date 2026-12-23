@@ -80,5 +80,16 @@
     "house_door",
     "house_dirt",
     "house_loot"
+  ],
+  "upstream-ports": [
+    "port_item_0",
+    "port_block_0",
+    "port_item_1",
+    "port_block_1",
+    "port_item_2",
+    "port_block_2",
+    "port_item_3",
+    "port_block_3",
+    "yajusenpai_present"
   ]
 }

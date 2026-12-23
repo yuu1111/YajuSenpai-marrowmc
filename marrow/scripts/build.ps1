@@ -49,7 +49,8 @@ try {
     Copy-Item -LiteralPath (Join-Path $originalAssets $sound) -Destination $soundDestination
     if ($WithPrismMods) {
         $ids = @("vessel", "jei", "bloodstream", "ferrite", "dynamicfps", "badopt", "c2me",
-            "perf_terrain", "perf_batch", "hudcache", "entitycull", "perf_startup", "perf_sim")
+            "perf_terrain", "perf_batch", "hudcache", "entitycull", "perf_startup", "perf_sim",
+            "enderio", "laserio", "mekanism", "refinedstorage")
         foreach ($id in $ids) {
             Copy-Item -LiteralPath (Join-Path $sdk "mods/$id") -Destination (Join-Path $stage $id) -Recurse
         }

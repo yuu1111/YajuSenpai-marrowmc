@@ -27,7 +27,8 @@ Blood と Marrow を用意した環境の Visual Studio Developer PowerShell か
 pwsh -File ./marrow/scripts/build.ps1 -SetupRoot C:/Dev/Portable/MarrowMC-Setup -Output C:/Dev/Portable/MarrowMC-Setup/yajusenpai.clot
 ```
 
-Vessel・JEI・Bloodstream と同梱する場合は `-WithPrismMods` を加える
+Marrow 公式リポジトリの `mods/` にある17種と同梱する場合は `-WithPrismMods` を加える Ender IO・LaserIO・Mekanism・Refined Storage は同リポジトリの非公式移植版で、元の Fabric／Forge 用 JAR は入れない
+全 Mod パックを入れたワールドでは Minecraft の実験的設定の確認が出る場合がある 既存ワールドを開く前にバックアップし、個々の機械やモデル表示まで動作確認済みとはみなさない
 
 ## 野獣邸プレビュー
 
@@ -44,6 +45,8 @@ Vessel・JEI・Bloodstream と同梱する場合は `-WithPrismMods` を加え�
 
 ## 動作確認
 
+描画の切り分けは [Prism で Marrow の描画を切り分ける](docs/prism-render-check.md) を参照する
+
 [スモークテスト](scripts/smoke.ps1)は `-Scenario` で対象を選ぶ テスト用ワールドは普段のセーブから分離される
 
 | シナリオ | 確認する内容 |
@@ -54,6 +57,7 @@ Vessel・JEI・Bloodstream と同梱する場合は `-WithPrismMods` を加え�
 | `workstations`、`stonecutter` | 調理・装備リサイクル・石切台 |
 | `recipebook` | レシピ発見・鉱石の直接精錬・ビーコン |
 | `house-preview` | 建物の配置・代替設備・チェスト |
+| `upstream-ports` | Ender IO・LaserIO・Mekanism・Refined Storage の代表アイテムとブロックの登録、および YajuSenpai との同居 |
 
 ```powershell
 pwsh -File ./marrow/scripts/smoke.ps1 -Scenario ore-loop -SetupRoot <Marrowのセットアップ先> -Pack <パックのパス> `

@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)]
-    [ValidateSet("assets", "ore-loop", "food", "provisions", "workstations", "stonecutter", "recipebook", "house-preview")]
+    [ValidateSet("assets", "ore-loop", "food", "provisions", "workstations", "stonecutter", "recipebook", "house-preview", "upstream-ports")]
     [string]$Scenario,
     [Parameter(Mandatory)][string]$SetupRoot,
     [Parameter(Mandatory)][string]$Pack,
