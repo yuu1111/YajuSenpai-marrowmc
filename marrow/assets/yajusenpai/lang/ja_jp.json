@@ -10,5 +10,11 @@
   "block.yajusenpai.yajusenpai_ore": "野獣先輩鉱石",
   "block.yajusenpai.deepslate_yajusenpai_ore": "深層野獣先輩鉱石",
   "item.yajusenpai.yjnium_pickaxe": "ヤジュニウムのツルハシ",
-  "item.yajusenpai.yajusenpai_pickaxe": "野獣先輩のツルハシ"
+  "item.yajusenpai.yajusenpai_pickaxe": "野獣先輩のツルハシ",
+  "block.yajusenpai.yjnium_block": "ヤジュニウムブロック",
+  "block.yajusenpai.raw_yjnium_block": "ヤジュニウムの原石ブロック",
+  "block.yajusenpai.yajusenpai_block": "野獣先輩ブロック",
+  "block.yajusenpai.raw_yajusenpai_block": "野獣先輩の原石ブロック",
+  "item.yajusenpai.yjnium_sword": "ヤジュニウムの剣",
+  "item.yajusenpai.yajusenpai_sword": "野獣先輩の剣"
 }

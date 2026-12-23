@@ -10,5 +10,11 @@
   "block.yajusenpai.yajusenpai_ore": "YajuSenpai Ore",
   "block.yajusenpai.deepslate_yajusenpai_ore": "Deepslate YajuSenpai Ore",
   "item.yajusenpai.yjnium_pickaxe": "Yjnium Pickaxe",
-  "item.yajusenpai.yajusenpai_pickaxe": "YajuSenpai Pickaxe"
+  "item.yajusenpai.yajusenpai_pickaxe": "YajuSenpai Pickaxe",
+  "block.yajusenpai.yjnium_block": "Block of Yjnium",
+  "block.yajusenpai.raw_yjnium_block": "Block of Raw Yjnium",
+  "block.yajusenpai.yajusenpai_block": "YajuSenpai Block",
+  "block.yajusenpai.raw_yajusenpai_block": "Block of Raw YajuSenpai",
+  "item.yajusenpai.yjnium_sword": "Yjnium Sword",
+  "item.yajusenpai.yajusenpai_sword": "YajuSenpai Sword"
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "yajusenpai:yjnium_nugget"
+    }
+  },
+  "result": {
+    "id": "yajusenpai:yjnium_ingot",
+    "count": 1
+  }
+}

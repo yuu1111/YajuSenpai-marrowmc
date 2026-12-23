@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "yajusenpai:raw_yjnium"
+    }
+  },
+  "result": {
+    "id": "yajusenpai:raw_yjnium_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "yajusenpai:raw_yjnium_block"
+    }
+  ],
+  "result": {
+    "id": "yajusenpai:raw_yjnium",
+    "count": 9
+  }
+}

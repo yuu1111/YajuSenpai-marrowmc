@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "yajusenpai:yajusenpai_ingot"
+    }
+  ],
+  "result": {
+    "id": "yajusenpai:yajusenpai_nugget",
+    "count": 9
+  }
+}

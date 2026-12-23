@@ -4,6 +4,10 @@
     "yajusenpai:yjnium_ore",
     "yajusenpai:deepslate_yjnium_ore",
     "yajusenpai:yajusenpai_ore",
-    "yajusenpai:deepslate_yajusenpai_ore"
+    "yajusenpai:deepslate_yajusenpai_ore",
+    "yajusenpai:yjnium_block",
+    "yajusenpai:raw_yjnium_block",
+    "yajusenpai:yajusenpai_block",
+    "yajusenpai:raw_yajusenpai_block"
   ]
 }

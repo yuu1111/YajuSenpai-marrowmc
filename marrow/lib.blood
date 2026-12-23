@@ -28,13 +28,13 @@ priv fn material() -> content.ItemDef {
     }
 }
 
-priv fn ore() -> content.BlockDef {
+priv fn mineral_block(hardness: f32, blast_res: f32) -> content.BlockDef {
     content.BlockDef {
         id_hash: 0u64
         name_off: 0u32
         name_len: 0u32
-        hardness: 3.0f32
-        blast_res: 3.0f32
+        hardness: hardness
+        blast_res: blast_res
         light_level: 0u8
         min_tool_tier: 1u8
         tool_kind_mask: content.TOOL_PICKAXE
@@ -47,7 +47,7 @@ priv fn ore() -> content.BlockDef {
     }
 }
 
-priv fn ore_item() -> content.ItemDef {
+priv fn block_item() -> content.ItemDef {
     let item: content.ItemDef = material()
     item.category = content.ITEM_BLOCK_ITEM
     item
@@ -66,6 +66,17 @@ priv fn pickaxe(durability: u32, speed: f32, damage: f32, tier: u8, enchantabili
     item
 }
 
+priv fn sword(durability: u32, damage: f32, enchantability: u16) -> content.ItemDef {
+    let item: content.ItemDef = material()
+    item.max_stack = 1u16
+    item.durability = durability
+    item.category = content.ITEM_WEAPON
+    item.attack_dmg = damage
+    item.attack_speed = -2.4f32
+    item.enchantability = enchantability
+    item
+}
+
 pub fn build_yajusenpai_mcnt_clot() -> Vec<u8> {
     let ids: [str; 6] = [
         "raw_yjnium", "yjnium_ingot", "yjnium_nugget",
@@ -79,15 +90,25 @@ pub fn build_yajusenpai_mcnt_clot() -> Vec<u8> {
         "yjnium_ore", "deepslate_yjnium_ore", "yajusenpai_ore", "deepslate_yajusenpai_ore",
     ]
     for id in ores {
-        content.ContentPackBuilder.add_block(mut definitions, "yajusenpai", id, ore())
-        content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", id, ore_item())
+        content.ContentPackBuilder.add_block(mut definitions, "yajusenpai", id, mineral_block(3.0f32, 3.0f32))
+        content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", id, block_item())
     }
     content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_pickaxe", pickaxe(250u32, 6.0f32, 3.0f32, 2u8, 14u16))
     content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_pickaxe", pickaxe(1919u32, 8.1f32, 4.0f32, 3u8, 19u16))
+    let storage: [str; 4] = [
+        "yjnium_block", "raw_yjnium_block", "yajusenpai_block", "raw_yajusenpai_block",
+    ]
+    for id in storage {
+        content.ContentPackBuilder.add_block(mut definitions, "yajusenpai", id, mineral_block(5.0f32, 6.0f32))
+        content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", id, block_item())
+    }
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yjnium_sword", sword(250u32, 5.0f32, 14u16))
+    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", "yajusenpai_sword", sword(1919u32, 6.0f32, 19u16))
+    let entry_count: u32 = ids.len().to_u32() + (ores.len() + storage.len()).to_u32() * 2u32 + 4u32
     let mcnt: Vec<u8> = content.ContentPackBuilder.finish(move definitions)
     let clot: pack.ClotBuilder = pack.ClotBuilder.new()
     let _: u32 = clot.add_mod("yajusenpai", "0.1.0", 2u8, 0u64, 0u64)
     clot.set_topo_order([0u16])
-    clot.set_section_bytes(pack.SECT_CONTENT_DEFS, ids.len().to_u32() + ores.len().to_u32() * 2u32 + 2u32, mcnt.view_of())
+    clot.set_section_bytes(pack.SECT_CONTENT_DEFS, entry_count, mcnt.view_of())
     clot.finish()
 }
