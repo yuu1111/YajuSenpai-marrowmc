@@ -24,7 +24,7 @@ Blood と Marrow を用意した環境の Visual Studio Developer PowerShell か
 既存の出力ファイルは上書きしない
 
 ```powershell
-pwsh -File ./marrow/build.ps1 -SetupRoot C:/Dev/Portable/MarrowMC-Setup -Output C:/Dev/Portable/MarrowMC-Setup/yajusenpai.clot
+pwsh -File ./marrow/scripts/build.ps1 -SetupRoot C:/Dev/Portable/MarrowMC-Setup -Output C:/Dev/Portable/MarrowMC-Setup/yajusenpai.clot
 ```
 
 Vessel・JEI・Bloodstream と同梱する場合は `-WithPrismMods` を加える
@@ -35,18 +35,27 @@ Vessel・JEI・Bloodstream と同梱する場合は `-WithPrismMods` を加え�
 範囲内の既存ブロックを上書きするため、空き地か新規ワールドを使う
 専用設備は [TODO](../TODO.md) の仮置きに置き換えている 自然生成やポータル移動は行わない
 
+## 構成
+
+- `marrow/` 直下の Blood ファイルと `assets/`・`data/` は YajuSenpai 本体
+- `lib/yaju_support/` は再利用可能な処理を収める同梱ライブラリ Mod 音声素材と対象ブロックは本体に残す
+- `scripts/` はビルドと実機テストの入口
+- `tests/smoke/` はシナリオと、実機ログで確認する結果の一覧 テスト資材はパックには含めない
+
 ## 動作確認
 
-検証用ワールドでチートを有効にして `/give @s yajusenpai:yjnium_ingot` を実行し、手に持ったときの名前とアイコンを確認する
-[スモークシナリオ](smoke.json)は `marrow mc-driver --mc 1.21.1 --scenario <シナリオのパス> --clot <パックのパス> --require-runtime --out-dir <出力先>` で実行する
-出力した画像で名前とアイコンを確認する テスト用ワールドは普段のセーブから分離される
+[スモークテスト](scripts/smoke.ps1)は `-Scenario` で対象を選ぶ テスト用ワールドは普段のセーブから分離される
 
-[鉱石加工テスト](test-ore-loop.ps1)は、新規ワールドで採掘と原石回収、かまど精錬、素材の圧縮と分解、装備のクラフト、斧の耐久消費、防具の保護、原木と板材の基本操作を確認する
-各操作の成否はゲーム内のブロック状態と所持品や容器の中身から判定する
-
-[食べ物のテスト](test-stage3.ps1)は同じ引数で実行する `-Provisions` を加えると、食材のクラフトと飲料2種の消費・効果を検証する `-Workstations` では燻製器での調理と両素材の装備リサイクルを検証する `-Stonecutter` では石切台の変換と材料の消費を検証する
+| シナリオ | 確認する内容 |
+| --- | --- |
+| `assets` | 素材アイテムの表示を画像で確認 |
+| `ore-loop` | 採掘・精錬・装備・建材 |
+| `food`、`provisions` | 食品の入手、消費・効果 |
+| `workstations`、`stonecutter` | 調理・装備リサイクル・石切台 |
+| `recipebook` | レシピ発見・鉱石の直接精錬・ビーコン |
+| `house-preview` | 建物の配置・代替設備・チェスト |
 
 ```powershell
-pwsh -File ./marrow/test-ore-loop.ps1 -SetupRoot <Marrowのセットアップ先> -Pack <パックのパス> `
+pwsh -File ./marrow/scripts/smoke.ps1 -Scenario ore-loop -SetupRoot <Marrowのセットアップ先> -Pack <パックのパス> `
     -Prism <Prismのデータフォルダ> -Java <Java 25の実行ファイル> -OutputDir <結果の出力先>
 ```

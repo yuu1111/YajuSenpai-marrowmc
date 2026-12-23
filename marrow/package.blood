@@ -6,5 +6,6 @@ Package {
         Dep { name: "content", caps: [] },
         Dep { name: "marrow", caps: [] },
         Dep { name: "pack", caps: [] },
+        Dep { name: "yaju_support", caps: [] },
     ]
 }

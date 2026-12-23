@@ -1,0 +1,84 @@
+{
+  "assets": [],
+  "ore-loop": [
+    "yjnium_raw_hotbar",
+    "yjnium_smelt",
+    "yjnium_craft",
+    "yajusenpai_raw_hotbar",
+    "yajusenpai_smelt",
+    "yajusenpai_craft",
+    "mined_block",
+    "mined_drop",
+    "pack_raw",
+    "unpack_raw",
+    "pack_ingot",
+    "unpack_ingot",
+    "unpack_nugget",
+    "pack_nugget",
+    "sword",
+    "axe_crafted",
+    "axe_used",
+    "armor_crafted",
+    "armor_in_hand",
+    "armor_slot",
+    "armor_stat",
+    "planks_crafted",
+    "log_axis",
+    "planks_placed"
+  ],
+  "food": [
+    "tea_crafted",
+    "tea_in_hand",
+    "tea_full_start",
+    "tea_consumed",
+    "tea_effect",
+    "potato_baked",
+    "medikara_placed"
+  ],
+  "provisions": [
+    "apple_crafted",
+    "potato_crafted",
+    "extended_crafted",
+    "extended_consumed",
+    "extended_effect",
+    "extended_slowness",
+    "strong_crafted",
+    "strong_consumed",
+    "strong_effect",
+    "strong_slowness"
+  ],
+  "workstations": [
+    "smoked",
+    "yjnium_furnace",
+    "yjnium_blast",
+    "yajusenpai_furnace",
+    "yajusenpai_blast"
+  ],
+  "stonecutter": [
+    "stonecut_output",
+    "stonecut_input",
+    "face_placed",
+    "face_drop"
+  ],
+  "recipebook": [
+    "book_initial",
+    "book_tools",
+    "book_tea",
+    "book_has_recipes",
+    "ore_direct_0",
+    "ore_direct_1",
+    "ore_direct_2",
+    "ore_direct_3",
+    "beacon_base",
+    "beacon_payment",
+    "cluster_tag"
+  ],
+  "house-preview": [
+    "house_empty",
+    "house_placed",
+    "house_safe",
+    "house_door",
+    "house_dirt",
+    "house_loot"
+  ]
+}

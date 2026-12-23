@@ -1,0 +1,11 @@
+Mod {
+    id: "yaju_support"
+    name: "Yaju Support"
+    version: "0.1.0"
+    side: .Both
+    mc: ["1.21.1"]
+    caps: []
+    hooks: []
+    deps: []
+    license: "LGPL-3.0"
+}

@@ -23,21 +23,6 @@ priv fn register_medikara(mut definitions: content.ContentPackBuilder, item: con
     content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", MEDIKARA_ID, item)
 }
 
-/// Plays the Medikara clip at the clicked block on a main-hand interaction.
 pub fn on_block_interact() -> bool needs { marrow.Core, marrow.WorldWrite } {
-    let event: marrow.EventContext = marrow.Core.event_context()
-    if event.hand != 0u8 || (event.flags & 1u32) != 0u32 {
-        return false
-    }
-    if event.block_hash != content.id_hash("yajusenpai", MEDIKARA_ID) {
-        return false
-    }
-    let center: marrow.Vec3d = marrow.Vec3d {
-        x: event.x.to_f64() + 0.5f64
-        y: event.y.to_f64() + 0.5f64
-        z: event.z.to_f64() + 0.5f64
-    }
-    marrow.WorldWrite.play_sound(content.id_hash_full(MEDIKARA_SOUND), 0u64, event.dim, center, 1.0f32, 1.0f32, 0u16)
-    marrow.Core.cancel_event()
-    true
+    yaju_support.play_block_interaction_sound(content.id_hash("yajusenpai", MEDIKARA_ID), content.id_hash_full(MEDIKARA_SOUND))
 }

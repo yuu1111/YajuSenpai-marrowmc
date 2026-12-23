@@ -1,0 +1,16 @@
+namespace yaju_support
+
+pub fn play_block_interaction_sound(block_hash: u64, sound_hash: u64) -> bool needs { marrow.Core, marrow.WorldWrite } {
+    let event: marrow.EventContext = marrow.Core.event_context()
+    if event.hand != 0u8 || (event.flags & 1u32) != 0u32 || event.block_hash != block_hash {
+        return false
+    }
+    let center: marrow.Vec3d = marrow.Vec3d {
+        x: event.x.to_f64() + 0.5f64
+        y: event.y.to_f64() + 0.5f64
+        z: event.z.to_f64() + 0.5f64
+    }
+    marrow.WorldWrite.play_sound(sound_hash, 0u64, event.dim, center, 1.0f32, 1.0f32, 0u16)
+    marrow.Core.cancel_event()
+    true
+}

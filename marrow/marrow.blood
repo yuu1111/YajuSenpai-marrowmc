@@ -6,6 +6,6 @@ Mod {
     mc: ["1.21.1"]
     caps: [.WorldRead, .WorldWrite]
     hooks: [.BlockInteract]
-    deps: []
+    deps: ["yaju_support"]
     license: "LGPL-3.0"
 }
