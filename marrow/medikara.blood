@@ -3,8 +3,8 @@ namespace yajusenpai
 priv const MEDIKARA_ID: str = "medikara_senpai_block"
 priv const MEDIKARA_SOUND: str = "yajusenpai:medikara.all"
 
-priv fn register_medikara(mut definitions: content.ContentPackBuilder, item: content.ItemDef) {
-    content.ContentPackBuilder.add_block(mut definitions, "yajusenpai", MEDIKARA_ID, content.BlockDef {
+priv fn register_medikara(mut definitions: YajuContent) {
+    add_yaju_block_item(mut definitions, MEDIKARA_ID, content.BlockDef {
         id_hash: 0u64
         name_off: 0u32
         name_len: 0u32
@@ -20,9 +20,8 @@ priv fn register_medikara(mut definitions: content.ContentPackBuilder, item: con
         loot_table_id: 0u32
         map_color: 0x334CB2FFu32
     })
-    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", MEDIKARA_ID, item)
 }
 
 pub fn on_block_interact() -> bool needs { marrow.Core, marrow.WorldWrite } {
-    yaju_support.play_block_interaction_sound(content.id_hash("yajusenpai", MEDIKARA_ID), content.id_hash_full(MEDIKARA_SOUND))
+    yaju_support.play_block_interaction_sound(content.id_hash(MOD_ID, MEDIKARA_ID), content.id_hash_full(MEDIKARA_SOUND))
 }

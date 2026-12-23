@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "id": "yajusenpai_creative_tab",
+  "title": "Take a YajuSenpai item from its native creative tab",
+  "mc_versions": [
+    "1.21.1"
+  ],
+  "world": {
+    "name": "yajusenpai_creative_tab",
+    "preset": "superflat",
+    "mode": "creative",
+    "cheats": true
+  },
+  "preamble": [
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "splash_done": true,
+        "timeout_ms": 90000
+      },
+      "expect_status": 200
+    }
+  ],
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "click",
+        "x": 480,
+        "y": 274,
+        "button": 0,
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "state_eq": {
+          "field": "in_world",
+          "value": true
+        },
+        "timeout_ms": 90000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "cmd",
+        "text": "/clear @p yajusenpai:raw_yjnium"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "key",
+        "key": "e",
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "click",
+        "x": 814,
+        "y": 142,
+        "button": 0,
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/screenshot?stage=final",
+      "expect_status": 200,
+      "expect_content_type": "image/png",
+      "save": "creative-tab.png"
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "click",
+        "x": 478,
+        "y": 275,
+        "button": 0,
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "click",
+        "x": 478,
+        "y": 463,
+        "button": 0,
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "key",
+        "key": "escape",
+        "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/act",
+      "body": {
+        "type": "cmd",
+        "text": "/execute if items entity @p hotbar.0 yajusenpai:raw_yjnium run say YJPASS_creative_tab_pickup"
+      },
+      "expect_status": 200
+    }
+  ],
+  "assertions": [
+    {
+      "type": "screenshot_ok",
+      "file": "creative-tab.png",
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}

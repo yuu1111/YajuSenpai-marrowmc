@@ -1,7 +1,5 @@
 namespace yajusenpai
 
-priv const BUILDING_ENTRY_COUNT: u32 = 38u32
-
 priv fn building_block(hardness: f32, blast_res: f32, map_color: u32, light_level: u8, tool: u16, states: u16, requires_tool: bool) -> content.BlockDef {
     let flags: u32 = content.BLK_OPAQUE | content.BLK_TICKLESS
     let min_tool_tier: u8 = 0u8
@@ -27,29 +25,24 @@ priv fn building_block(hardness: f32, blast_res: f32, map_color: u32, light_leve
     }
 }
 
-priv fn add_building_block(mut definitions: content.ContentPackBuilder, id: str, block: content.BlockDef, item: content.ItemDef) {
-    content.ContentPackBuilder.add_block(mut definitions, "yajusenpai", id, block)
-    content.ContentPackBuilder.add_item(mut definitions, "yajusenpai", id, item)
-}
-
-priv fn register_building(mut definitions: content.ContentPackBuilder, item: content.ItemDef) {
-    add_building_block(mut definitions, "yajusenpai_ikisugi_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
-    add_building_block(mut definitions, "gomanetsu_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
-    add_building_block(mut definitions, "ennui_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
-    add_building_block(mut definitions, "nehan_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
-    add_building_block(mut definitions, "shitarigao_senpai_block", building_block(1.0f32, 10.0f32, 0x334CB2FFu32, 0u8, 0u16, 0u16, false), item)
-    add_building_block(mut definitions, "imdkuj_senpai_block", building_block(1.0f32, 10.0f32, 0x993333FFu32, 0u8, 0u16, 0u16, false), item)
-    add_building_block(mut definitions, "kunekune_senpai_block", building_block(1.0f32, 10.0f32, 0x334CB2FFu32, 0u8, 0u16, 0u16, false), item)
-    add_building_block(mut definitions, "szkfk_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
-    add_building_block(mut definitions, "ccclktjm_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
-    add_building_block(mut definitions, "cwcwtd_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
-    add_building_block(mut definitions, "intlngtm_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false), item)
-    add_building_block(mut definitions, "yj_dirt", building_block(0.5f32, 0.5f32, 0x8F7748FFu32, 0u8, content.TOOL_SHOVEL, 0u16, false), item)
-    add_building_block(mut definitions, "yj_log", building_block(2.0f32, 2.0f32, 0x8F7748FFu32, 0u8, content.TOOL_AXE, content.STATE_AXIS, false), item)
-    add_building_block(mut definitions, "yj_planks", building_block(2.0f32, 3.0f32, 0x664C33FFu32, 0u8, content.TOOL_AXE, 0u16, false), item)
-    add_building_block(mut definitions, "yj_stone", building_block(1.5f32, 6.0f32, 0x707070FFu32, 0u8, content.TOOL_PICKAXE, 0u16, true), item)
-    add_building_block(mut definitions, "yj_deepslate", building_block(3.0f32, 6.0f32, 0x646464FFu32, 0u8, content.TOOL_PICKAXE, content.STATE_AXIS, true), item)
-    add_building_block(mut definitions, "bb", building_block(0.5f32, 0.1f32, 0x334CB2FFu32, 15u8, content.TOOL_PICKAXE, 0u16, false), item)
-    add_building_block(mut definitions, "gb", building_block(0.5f32, 0.1f32, 0x7FCC19FFu32, 15u8, content.TOOL_PICKAXE, 0u16, false), item)
-    add_building_block(mut definitions, "rb", building_block(0.5f32, 0.1f32, 0x993333FFu32, 15u8, content.TOOL_PICKAXE, 0u16, false), item)
+priv fn register_building(mut definitions: YajuContent) {
+    add_yaju_block_item(mut definitions, "yajusenpai_ikisugi_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false))
+    add_yaju_block_item(mut definitions, "gomanetsu_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false))
+    add_yaju_block_item(mut definitions, "ennui_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false))
+    add_yaju_block_item(mut definitions, "nehan_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false))
+    add_yaju_block_item(mut definitions, "shitarigao_senpai_block", building_block(1.0f32, 10.0f32, 0x334CB2FFu32, 0u8, 0u16, 0u16, false))
+    add_yaju_block_item(mut definitions, "imdkuj_senpai_block", building_block(1.0f32, 10.0f32, 0x993333FFu32, 0u8, 0u16, 0u16, false))
+    add_yaju_block_item(mut definitions, "kunekune_senpai_block", building_block(1.0f32, 10.0f32, 0x334CB2FFu32, 0u8, 0u16, 0u16, false))
+    add_yaju_block_item(mut definitions, "szkfk_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false))
+    add_yaju_block_item(mut definitions, "ccclktjm_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false))
+    add_yaju_block_item(mut definitions, "cwcwtd_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false))
+    add_yaju_block_item(mut definitions, "intlngtm_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false))
+    add_yaju_block_item(mut definitions, "yj_dirt", building_block(0.5f32, 0.5f32, 0x8F7748FFu32, 0u8, content.TOOL_SHOVEL, 0u16, false))
+    add_yaju_block_item(mut definitions, "yj_log", building_block(2.0f32, 2.0f32, 0x8F7748FFu32, 0u8, content.TOOL_AXE, content.STATE_AXIS, false))
+    add_yaju_block_item(mut definitions, "yj_planks", building_block(2.0f32, 3.0f32, 0x664C33FFu32, 0u8, content.TOOL_AXE, 0u16, false))
+    add_yaju_block_item(mut definitions, "yj_stone", building_block(1.5f32, 6.0f32, 0x707070FFu32, 0u8, content.TOOL_PICKAXE, 0u16, true))
+    add_yaju_block_item(mut definitions, "yj_deepslate", building_block(3.0f32, 6.0f32, 0x646464FFu32, 0u8, content.TOOL_PICKAXE, content.STATE_AXIS, true))
+    add_yaju_block_item(mut definitions, "bb", building_block(0.5f32, 0.1f32, 0x334CB2FFu32, 15u8, content.TOOL_PICKAXE, 0u16, false))
+    add_yaju_block_item(mut definitions, "gb", building_block(0.5f32, 0.1f32, 0x7FCC19FFu32, 15u8, content.TOOL_PICKAXE, 0u16, false))
+    add_yaju_block_item(mut definitions, "rb", building_block(0.5f32, 0.1f32, 0x993333FFu32, 15u8, content.TOOL_PICKAXE, 0u16, false))
 }

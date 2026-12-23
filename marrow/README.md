@@ -15,12 +15,13 @@ Minecraft 1.21.1 向けに、ヤジュニウムと野獣先輩の素材、鉱石
 アイコンは既存の Fabric／NeoForge 版と同じ素材をビルド時に参照する
 防具は装備スロットに入れると防御値が付く 着用時の見た目は Marrow 1.21.1 の制約で鉄防具を使い、手に持って右クリックする装備方法は未確認
 馬鎧、階段・ハーフブロック、鉱石・樹木の自然生成、幸運とシルクタッチ固有のドロップ、野獣先輩装備固有の効果はまだ含まない
-装備は独自タブではなく、既存のクリエイティブカテゴリに振り分けられる
+クリエイティブインベントリでは、ヤジュニウムインゴットが目印の「野獣先輩MOD」タブから、追加したアイテムとブロックをすべて取り出せる
 道具の採掘用データはクラフト時に付く 道具固有の耕作・樹皮剥ぎ・道づくりは未移植
 
 ## ビルド
 
-Blood と Marrow を用意した環境の Visual Studio Developer PowerShell から実行する
+Blood と、クリエイティブタブ用の MCNT v2 に対応した Marrow を用意し、Visual Studio Developer PowerShell から実行する
+別途ビルドした Marrow を使う場合は `-SdkRoot` と `-MarrowExe` で合わせて指定する 実行時も同じ版の Java ホストとネイティブライブラリを使う
 既存の出力ファイルは上書きしない
 
 ```powershell
@@ -58,6 +59,7 @@ Marrow 公式リポジトリの `mods/` にある17種と同梱する場合は `
 | `recipebook` | レシピ発見・鉱石の直接精錬・ビーコン |
 | `house-preview` | 建物の配置・代替設備・チェスト |
 | `upstream-ports` | Ender IO・LaserIO・Mekanism・Refined Storage の代表アイテムとブロックの登録、および YajuSenpai との同居 |
+| `creative-tab` | 専用タブを開き、アイテムをクリックしてホットバーへ移す 全 Mod 同梱パックを使う |
 
 ```powershell
 pwsh -File ./marrow/scripts/smoke.ps1 -Scenario ore-loop -SetupRoot <Marrowのセットアップ先> -Pack <パックのパス> `

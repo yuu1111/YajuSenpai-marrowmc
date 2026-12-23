@@ -1,6 +1,8 @@
 param(
     [Parameter(Mandatory)][string]$SetupRoot,
     [Parameter(Mandatory)][string]$Output,
+    [string]$SdkRoot,
+    [string]$MarrowExe,
     [switch]$WithPrismMods
 )
 
@@ -9,8 +11,8 @@ $SetupRoot = (Resolve-Path -LiteralPath $SetupRoot).Path
 $Output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
 $source = Split-Path -Parent $PSScriptRoot
 $repo = Split-Path -Parent $source
-$sdk = Join-Path $SetupRoot "marrow-src"
-$marrow = Join-Path $SetupRoot "bin/marrow.exe"
+$sdk = if ($SdkRoot) { (Resolve-Path -LiteralPath $SdkRoot).Path } else { Join-Path $SetupRoot "marrow-src" }
+$marrow = if ($MarrowExe) { (Resolve-Path -LiteralPath $MarrowExe).Path } else { Join-Path $SetupRoot "bin/marrow.exe" }
 $env:Path = "$(Join-Path $SetupRoot "bin");$env:Path"
 $env:BLOOD_STD_STORE = Join-Path $SetupRoot "blood-std-store"
 $stage = Join-Path ([IO.Path]::GetTempPath()) ("yajusenpai-marrow-" + [guid]::NewGuid().ToString("N"))

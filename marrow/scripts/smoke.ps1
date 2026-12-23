@@ -1,12 +1,17 @@
 param(
     [Parameter(Mandatory)]
-    [ValidateSet("assets", "ore-loop", "food", "provisions", "workstations", "stonecutter", "recipebook", "house-preview", "upstream-ports")]
+    [ValidateSet("assets", "ore-loop", "food", "provisions", "workstations", "stonecutter", "recipebook", "house-preview", "upstream-ports", "creative-tab")]
     [string]$Scenario,
     [Parameter(Mandatory)][string]$SetupRoot,
     [Parameter(Mandatory)][string]$Pack,
     [Parameter(Mandatory)][string]$Prism,
     [Parameter(Mandatory)][string]$Java,
-    [Parameter(Mandatory)][string]$OutputDir
+    [Parameter(Mandatory)][string]$OutputDir,
+    [string]$SdkRoot,
+    [string]$MarrowExe,
+    [string]$RuntimeDll,
+    [string]$AgentJar,
+    [string]$Mvmap
 )
 
 $ErrorActionPreference = "Stop"
@@ -22,10 +27,16 @@ $tempRoot = Join-Path $env:TEMP "opencode"
 $filter = "marrow-e2e-1.21.1-*"
 $before = @(Get-ChildItem -LiteralPath $tempRoot -Directory -Filter $filter -ErrorAction SilentlyContinue | ForEach-Object FullName)
 
-Push-Location -LiteralPath (Join-Path $SetupRoot "marrow-src")
+$sdk = if ($SdkRoot) { (Resolve-Path -LiteralPath $SdkRoot).Path } else { Join-Path $SetupRoot "marrow-src" }
+$marrow = if ($MarrowExe) { (Resolve-Path -LiteralPath $MarrowExe).Path } else { Join-Path $SetupRoot "bin/marrow.exe" }
+$optional = @()
+if ($RuntimeDll) { $optional += @("--dll", (Resolve-Path -LiteralPath $RuntimeDll).Path) }
+if ($AgentJar) { $optional += @("--agent-jar", (Resolve-Path -LiteralPath $AgentJar).Path) }
+if ($Mvmap) { $optional += @("--mvmap", (Resolve-Path -LiteralPath $Mvmap).Path) }
+Push-Location -LiteralPath $sdk
 try {
-    & (Join-Path $SetupRoot "bin/marrow.exe") mc-driver --mc 1.21.1 --scenario $scenarioPath `
-        --prism $Prism --java $Java --clot $Pack --require-runtime --keep-gamedir --out-dir $OutputDir --json
+    & $marrow mc-driver --mc 1.21.1 --scenario $scenarioPath `
+        --prism $Prism --java $Java --clot $Pack --headless --require-runtime --keep-gamedir --out-dir $OutputDir --json @optional
     if ($LASTEXITCODE -ne 0) { throw "Minecraft smoke exited with $LASTEXITCODE" }
 } finally {
     Pop-Location
