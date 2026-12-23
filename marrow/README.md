@@ -39,6 +39,8 @@ Marrow 公式リポジトリの `mods/` にある17種と同梱する場合は `
 
 ## 構成
 
+別セッションで作業を再開するときは [Marrow 版の作業引き継ぎ](docs/onboarding.md) を参照する
+
 - `marrow/` 直下の Blood ファイルと `assets/`・`data/` は YajuSenpai 本体
 - `lib/yaju_support/` は再利用可能な処理を収める同梱ライブラリ Mod 音声素材と対象ブロックは本体に残す
 - `scripts/` はビルドと実機テストの入口
