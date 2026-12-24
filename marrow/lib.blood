@@ -1,41 +1,13 @@
 namespace yajusenpai
 
 priv const MOD_ID: str = "yajusenpai"
-priv const TAB_ID: str = "yajusenpai:yajusenpai"
-priv const TAB_TITLE: str = "itemGroup.yajusenpai.yajusenpai"
-priv const TAB_ICON: str = "yajusenpai:yjnium_ingot"
 
-priv struct YajuContent {
-    definitions: content.ContentPackBuilder
-    item_order: u32
-    creative_links_ok: bool
+priv fn add_yaju_item(mut defs: content.ContentPackBuilder, id: str, item: content.ItemDef) {
+    content.ContentPackBuilder.add_item(mut defs, MOD_ID, id, item)
 }
 
-priv fn new_yaju_content() -> YajuContent {
-    let definitions: content.ContentPackBuilder = content.ContentPackBuilder.new()
-    content.ContentPackBuilder.add_creative_tab(mut definitions, MOD_ID, MOD_ID, TAB_TITLE, content.CreativeTabDef {
-        id_hash: 0u64
-        name_off: 0u32
-        name_len: 0u32
-        title_off: 0u32
-        title_len: 0u32
-        icon_item_id: 0u32
-        sort_order: 0u16
-        flags: 0u16
-    })
-    let icon = content.ContentPackBuilder.set_creative_tab_icon(mut definitions, TAB_ID, TAB_ICON)
-    YajuContent { definitions: move definitions, item_order: 0u32, creative_links_ok: icon.is_ok() }
-}
-
-priv fn add_yaju_item(mut defs: YajuContent, id: str, item: content.ItemDef) {
-    content.ContentPackBuilder.add_item(mut defs.definitions, MOD_ID, id, item)
-    let link = content.ContentPackBuilder.add_creative_tab_entry(mut defs.definitions, TAB_ID, "${MOD_ID}:${id}", MOD_ID, defs.item_order)
-    defs.creative_links_ok = defs.creative_links_ok && link.is_ok()
-    defs.item_order = defs.item_order + 1u32
-}
-
-priv fn add_yaju_block_item(mut defs: YajuContent, id: str, block: content.BlockDef) {
-    content.ContentPackBuilder.add_block(mut defs.definitions, MOD_ID, id, block)
+priv fn add_yaju_block_item(mut defs: content.ContentPackBuilder, id: str, block: content.BlockDef) {
+    content.ContentPackBuilder.add_block(mut defs, MOD_ID, id, block)
     add_yaju_item(mut defs, id, block_item())
 }
 
@@ -136,12 +108,11 @@ priv fn food(nutrition: u16, saturation: f32) -> content.ItemDef {
     item
 }
 
-pub fn build_yajusenpai_mcnt_clot() -> Vec<u8> {
+pub fn register_content(mut definitions: content.ContentPackBuilder) {
     let ids: [str; 6] = [
         "raw_yjnium", "yjnium_ingot", "yjnium_nugget",
         "raw_yajusenpai", "yajusenpai_ingot", "yajusenpai_nugget",
     ]
-    let definitions: YajuContent = new_yaju_content()
     for id in ids {
         add_yaju_item(mut definitions, id, material())
     }
@@ -181,15 +152,4 @@ pub fn build_yajusenpai_mcnt_clot() -> Vec<u8> {
     add_yaju_item(mut definitions, "baked_potato_senpai", food(5u16, 0.6f32))
     add_yaju_item(mut definitions, "ice_tea", food(6u16, 1.2f32))
     register_medikara(mut definitions)
-    if !definitions.creative_links_ok { return Vec.new<u8>() }
-    let mcnt: Vec<u8> = content.ContentPackBuilder.finish(move definitions.definitions)
-    if mcnt.len() == 0u64 { return Vec.new<u8>() }
-    let entry_count: u32 = content.count_of(mcnt.view_of(), content.TBL_BLOCK)
-        + content.count_of(mcnt.view_of(), content.TBL_ITEM)
-        + content.count_of(mcnt.view_of(), content.TBL_CREATIVE_TAB)
-    let clot: pack.ClotBuilder = pack.ClotBuilder.new()
-    let _: u32 = clot.add_mod(MOD_ID, "0.1.0", 2u8, 0u64, 0u64)
-    clot.set_topo_order([0u16])
-    clot.set_section_bytes(pack.SECT_CONTENT_DEFS, entry_count, mcnt.view_of())
-    clot.finish()
 }

@@ -25,7 +25,7 @@ priv fn building_block(hardness: f32, blast_res: f32, map_color: u32, light_leve
     }
 }
 
-priv fn register_building(mut definitions: YajuContent) {
+priv fn register_building(mut definitions: content.ContentPackBuilder) {
     add_yaju_block_item(mut definitions, "yajusenpai_ikisugi_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false))
     add_yaju_block_item(mut definitions, "gomanetsu_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false))
     add_yaju_block_item(mut definitions, "ennui_senpai_block", building_block(1.0f32, 10.0f32, 0x664C33FFu32, 0u8, 0u16, 0u16, false))

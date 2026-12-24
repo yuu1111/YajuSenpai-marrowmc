@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "item": "yajusenpai:raw_yjnium"
-  },
+  "ingredient": "yajusenpai:raw_yjnium",
   "result": {
     "id": "yajusenpai:yjnium_ingot",
     "count": 1

@@ -1,12 +1,17 @@
 {
   "type": "minecraft:smelting",
   "category": "food",
-  "ingredient": {
-    "item": "yajusenpai:potato_senpai"
-  },
+  "ingredient": "yajusenpai:potato_senpai",
   "result": {
     "id": "yajusenpai:baked_potato_senpai",
-    "count": 1
+    "count": 1,
+    "components": {
+      "minecraft:food": {
+        "nutrition": 5,
+        "saturation": 6
+      },
+      "minecraft:consumable": {}
+    }
   },
   "experience": 0.35,
   "cookingtime": 200

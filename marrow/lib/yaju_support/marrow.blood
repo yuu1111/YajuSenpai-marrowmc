@@ -2,8 +2,9 @@ Mod {
     id: "yaju_support"
     name: "Yaju Support"
     version: "0.1.0"
+    sdk: "^0.3.3"
     side: .Both
-    mc: ["1.21.1"]
+    mc: ["26.4.1"]
     caps: []
     hooks: []
     deps: []

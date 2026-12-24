@@ -1,9 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "item": "yajusenpai:raw_yajusenpai"
-  },
+  "ingredient": "yajusenpai:raw_yajusenpai",
   "result": {
     "id": "yajusenpai:yajusenpai_ingot",
     "count": 1

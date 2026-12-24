@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "yajusenpai:yajusenpai_block"
-  },
+  "ingredient": "yajusenpai:yajusenpai_block",
   "result": {
     "id": "yajusenpai:medikara_senpai_block",
     "count": 1

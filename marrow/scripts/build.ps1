@@ -1,9 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$SetupRoot,
     [Parameter(Mandatory)][string]$Output,
-    [string]$SdkRoot,
-    [string]$MarrowExe,
-    [switch]$WithPrismMods
+    [string]$BloodRoot
 )
 
 $ErrorActionPreference = "Stop"
@@ -11,10 +9,13 @@ $SetupRoot = (Resolve-Path -LiteralPath $SetupRoot).Path
 $Output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
 $source = Split-Path -Parent $PSScriptRoot
 $repo = Split-Path -Parent $source
-$sdk = if ($SdkRoot) { (Resolve-Path -LiteralPath $SdkRoot).Path } else { Join-Path $SetupRoot "marrow-src" }
-$marrow = if ($MarrowExe) { (Resolve-Path -LiteralPath $MarrowExe).Path } else { Join-Path $SetupRoot "bin/marrow.exe" }
-$env:Path = "$(Join-Path $SetupRoot "bin");$env:Path"
-$env:BLOOD_STD_STORE = Join-Path $SetupRoot "blood-std-store"
+$marrow = Join-Path $SetupRoot "build/windows-dev/bin/marrow.exe"
+$blood = if ($BloodRoot) { (Resolve-Path -LiteralPath $BloodRoot).Path } else { Join-Path $SetupRoot ".toolchain/blood-win" }
+foreach ($path in @($marrow, (Join-Path $blood "bin/blood.exe"), (Join-Path $blood "share/blood/std-store"))) {
+    if (-not (Test-Path -LiteralPath $path)) { throw "Missing Marrow 0.3.3 development artifact: $path" }
+}
+$env:Path = "$(Join-Path $blood "bin");$env:Path"
+$env:BLOOD_STD_STORE = Join-Path $blood "share/blood/std-store"
 $stage = Join-Path ([IO.Path]::GetTempPath()) ("yajusenpai-marrow-" + [guid]::NewGuid().ToString("N"))
 $mod = Join-Path $stage "yajusenpai"
 if (Test-Path -LiteralPath $Output) { throw "Output already exists: $Output" }
@@ -49,17 +50,9 @@ try {
     $soundDestination = Join-Path $vanillaAssets $sound
     New-Item -ItemType Directory -Path (Split-Path -Parent $soundDestination) -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $originalAssets $sound) -Destination $soundDestination
-    if ($WithPrismMods) {
-        $ids = @("vessel", "jei", "bloodstream", "ferrite", "dynamicfps", "badopt", "c2me",
-            "perf_terrain", "perf_batch", "hudcache", "entitycull", "perf_startup", "perf_sim",
-            "enderio", "laserio", "mekanism", "refinedstorage")
-        foreach ($id in $ids) {
-            Copy-Item -LiteralPath (Join-Path $sdk "mods/$id") -Destination (Join-Path $stage $id) -Recurse
-        }
-    }
-    Push-Location -LiteralPath $sdk
+    Push-Location -LiteralPath $SetupRoot
     try {
-        & $marrow fuse --compile $stage -o $Output --mc 1.21.1 --sdk $sdk `
+        & $marrow fuse --compile $stage -o $Output --mc 26.4.1 --sdk $SetupRoot --db (Join-Path $stage "blood-db") `
             --lock (Join-Path $stage "marrow.lock") --dispatch (Join-Path $stage "generated_dispatch.blood") --json
         if ($LASTEXITCODE -ne 0) { throw "marrow fuse exited with $LASTEXITCODE" }
     } finally {

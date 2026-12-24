@@ -2,33 +2,15 @@
   "type": "minecraft:smelting",
   "category": "misc",
   "ingredient": [
-    {
-      "item": "yajusenpai:yjnium_pickaxe"
-    },
-    {
-      "item": "yajusenpai:yjnium_shovel"
-    },
-    {
-      "item": "yajusenpai:yjnium_axe"
-    },
-    {
-      "item": "yajusenpai:yjnium_hoe"
-    },
-    {
-      "item": "yajusenpai:yjnium_sword"
-    },
-    {
-      "item": "yajusenpai:yjnium_helmet"
-    },
-    {
-      "item": "yajusenpai:yjnium_chestplate"
-    },
-    {
-      "item": "yajusenpai:yjnium_leggings"
-    },
-    {
-      "item": "yajusenpai:yjnium_boots"
-    }
+    "yajusenpai:yjnium_pickaxe",
+    "yajusenpai:yjnium_shovel",
+    "yajusenpai:yjnium_axe",
+    "yajusenpai:yjnium_hoe",
+    "yajusenpai:yjnium_sword",
+    "yajusenpai:yjnium_helmet",
+    "yajusenpai:yjnium_chestplate",
+    "yajusenpai:yjnium_leggings",
+    "yajusenpai:yjnium_boots"
   ],
   "result": {
     "id": "yajusenpai:yjnium_nugget",

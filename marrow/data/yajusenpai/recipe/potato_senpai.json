@@ -2,15 +2,18 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:potato"
-    },
-    {
-      "item": "minecraft:wheat_seeds"
-    }
+    "minecraft:potato",
+    "minecraft:wheat_seeds"
   ],
   "result": {
     "id": "yajusenpai:potato_senpai",
-    "count": 1
+    "count": 1,
+    "components": {
+      "minecraft:food": {
+        "nutrition": 1,
+        "saturation": 0.6
+      },
+      "minecraft:consumable": {}
+    }
   }
 }

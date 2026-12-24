@@ -7,9 +7,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "yajusenpai:yajusenpai_ingot"
-    }
+    "#": "yajusenpai:yajusenpai_ingot"
   },
   "result": {
     "id": "yajusenpai:yajusenpai_block",

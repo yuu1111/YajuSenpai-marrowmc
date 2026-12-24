@@ -7,9 +7,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "yajusenpai:raw_yjnium"
-    }
+    "#": "yajusenpai:raw_yjnium"
   },
   "result": {
     "id": "yajusenpai:raw_yjnium_block",

@@ -1,6 +1,10 @@
 # Marrow 版 YajuSenpai
 
-Minecraft 1.21.1 向けに、ヤジュニウムと野獣先輩の素材、鉱石、素材ブロック、5種の道具と4部位の防具を追加する
+公式 Marrow 0.3.3 と Minecraft 26.4.1 向け。ヤジュニウムと野獣先輩の素材、鉱石、建材、道具、防具、食品の定義を収録する
+
+公式ホストは 26.4.1 で独自のクリエイティブタブを登録しない。背景と顔アイコンの試作は 1.21.1 向けのため移植対象外。検証用ワールドでは `/give @s yajusenpai:yjnium_ingot` などでアイテムを取得できる
+以下はパックに収録する内容。旧版から引き継いだ各機能は 26.4.1 で個別に再検証する
+
 建材には原木・板材・石・深層岩、青・緑・赤の発光ブロックがある
 リンゴとスイートベリーから淫夢リンゴ、ジャガイモと小麦の種からジャガイモ先輩をクラフトできる 元版の葉・Mobドロップと栽培は未移植
 クラフトしたアイスティーは満腹でも消費でき、短い移動速度低下が付く
@@ -12,24 +16,23 @@ Minecraft 1.21.1 向けに、ヤジュニウムと野獣先輩の素材、鉱石
 素材を入手すると対応する作り方がレシピ帳に出る ヤジュニウムブロックはビーコンの土台に使え、両素材のインゴットは支払いアイテムに使える
 両素材の道具・剣・防具をかまどか溶鉱炉に入れると、同じ素材の塊1個に戻せる
 原石またはインゴット9個を素材ブロックにまとめて戻せる インゴットと塊も1対9で相互に変換できる
-アイコンは既存の Fabric／NeoForge 版と同じ素材をビルド時に参照する
-防具は装備スロットに入れると防御値が付く 着用時の見た目は Marrow 1.21.1 の制約で鉄防具を使い、手に持って右クリックする装備方法は未確認
+アイテムのテクスチャはビルド時に Fabric／NeoForge 版と共通の素材を取り込む
+装備・食事・採掘などの属性はレシピの完成品に付ける。公式ホストはこれらの属性をアイテム定義から反映しないため、コンポーネントを指定しない `/give` では同じ挙動にならない
 馬鎧、階段・ハーフブロック、鉱石・樹木の自然生成、幸運とシルクタッチ固有のドロップ、野獣先輩装備固有の効果はまだ含まない
-クリエイティブインベントリでは、ヤジュニウムインゴットが目印の「野獣先輩MOD」タブから、追加したアイテムとブロックをすべて取り出せる
 道具の採掘用データはクラフト時に付く 道具固有の耕作・樹皮剥ぎ・道づくりは未移植
 
 ## ビルド
 
-Blood と、クリエイティブタブ用の MCNT v2 に対応した Marrow を用意し、Visual Studio Developer PowerShell から実行する
-別途ビルドした Marrow を使う場合は `-SdkRoot` と `-MarrowExe` で合わせて指定する 実行時も同じ版の Java ホストとネイティブライブラリを使う
+公式 Marrow 0.3.3 のソースツリーに Windows CLI を `build/windows-dev/bin/marrow.exe`、Blood 0.0.22 と標準ライブラリを `.toolchain/blood-win/` に用意し、Visual Studio Developer PowerShell から実行する。Blood を別の場所に置いた場合は `-BloodRoot` を渡す。実行時は同じ版の DLL、26.4.1 アダプター入り Java ホストとブリッジ、JDK 25 を使う
 既存の出力ファイルは上書きしない
 
 ```powershell
-pwsh -File ./marrow/scripts/build.ps1 -SetupRoot C:/Dev/Portable/MarrowMC-Setup -Output C:/Dev/Portable/MarrowMC-Setup/yajusenpai.clot
+pwsh -File ./marrow/scripts/build.ps1 `
+    -SetupRoot C:/Dev/Repos/Games/Minecraft/MarrowMC/local-dev/official-2f06254 `
+    -Output C:/Dev/Portable/MarrowMC-Setup/yajusenpai-26.4.1.clot
 ```
 
-Marrow 公式リポジトリの `mods/` にある17種と同梱する場合は `-WithPrismMods` を加える Ender IO・LaserIO・Mekanism・Refined Storage は同リポジトリの非公式移植版で、元の Fabric／Forge 用 JAR は入れない
-全 Mod パックを入れたワールドでは Minecraft の実験的設定の確認が出る場合がある 既存ワールドを開く前にバックアップし、個々の機械やモデル表示まで動作確認済みとはみなさない
+公式版で別リポジトリになった Mod は、このスクリプトでは同梱しない。1.21.1 の既存セーブや Prism インスタンスは使わず、26.4.1 の新規環境で試す
 
 ## 野獣邸プレビュー
 
@@ -48,9 +51,19 @@ Marrow 公式リポジトリの `mods/` にある17種と同梱する場合は `
 
 ## 動作確認
 
-描画の切り分けは [Prism で Marrow の描画を切り分ける](docs/prism-render-check.md) を参照する
+26.4.1 のチートを有効にした新規ワールドで次を実行し、アイテムの取得、向き付き原木の設置、レシピの登録を確認する
 
-[スモークテスト](scripts/smoke.ps1)は `-Scenario` で対象を選ぶ テスト用ワールドは普段のセーブから分離される
+```text
+/give @s yajusenpai:yjnium_ingot
+/setblock ~ ~ ~2 yajusenpai:yj_log[axis=x]
+/recipe give @s yajusenpai:ice_tea
+```
+
+公式 Marrow `2f062542` で、新規ワールドへの参加、上記3項目、クラフターで完成したアイスティーに食事コンポーネントが付くことを確認した。ヘッドレスドライバーの終了要求では自動終了しなかったため、検証用のプロセスだけを停止した
+
+下記の [スモークテスト](scripts/smoke.ps1) と [Prism 描画メモ](docs/prism-render-check.md) は旧版の検証記録。26.4.1 パックに対して実行しない
+
+旧版のテスト用ワールドは普段のセーブから分離される
 
 | シナリオ | 確認する内容 |
 | --- | --- |

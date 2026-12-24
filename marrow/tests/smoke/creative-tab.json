@@ -68,6 +68,22 @@
     },
     {
       "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 4,
+        "timeout_ms": 12000
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/screenshot?stage=final",
+      "expect_status": 200,
+      "expect_content_type": "image/png",
+      "save": "creative-vanilla.png"
+    },
+    {
+      "method": "POST",
       "path": "/act",
       "body": {
         "type": "click",
@@ -75,6 +91,15 @@
         "y": 142,
         "button": 0,
         "action": "tap"
+      },
+      "expect_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wait",
+      "body": {
+        "frames": 4,
+        "timeout_ms": 12000
       },
       "expect_status": 200
     },
@@ -133,6 +158,12 @@
     {
       "type": "screenshot_ok",
       "file": "creative-tab.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "type": "screenshot_ok",
+      "file": "creative-vanilla.png",
       "width": 1280,
       "height": 720
     }

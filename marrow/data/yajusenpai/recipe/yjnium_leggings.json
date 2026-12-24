@@ -7,12 +7,36 @@
     "I I"
   ],
   "key": {
-    "I": {
-      "item": "yajusenpai:yjnium_ingot"
-    }
+    "I": "yajusenpai:yjnium_ingot"
   },
   "result": {
     "id": "yajusenpai:yjnium_leggings",
-    "count": 1
+    "count": 1,
+    "components": {
+      "minecraft:equippable": {
+        "slot": "legs",
+        "equip_sound": "minecraft:item.armor.equip_iron",
+        "asset_id": "minecraft:iron"
+      },
+      "minecraft:attribute_modifiers": [
+        {
+          "type": "minecraft:armor",
+          "id": "yajusenpai:yjnium_leggings",
+          "amount": 5,
+          "operation": "add_value",
+          "slot": "legs"
+        },
+        {
+          "type": "minecraft:armor_toughness",
+          "id": "yajusenpai:yjnium_leggings",
+          "amount": 1.4,
+          "operation": "add_value",
+          "slot": "legs"
+        }
+      ],
+      "minecraft:enchantable": {
+        "value": 9
+      }
+    }
   }
 }

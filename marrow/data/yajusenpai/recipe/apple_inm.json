@@ -2,15 +2,18 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:apple"
-    },
-    {
-      "item": "minecraft:sweet_berries"
-    }
+    "minecraft:apple",
+    "minecraft:sweet_berries"
   ],
   "result": {
     "id": "yajusenpai:apple_inm",
-    "count": 1
+    "count": 1,
+    "components": {
+      "minecraft:food": {
+        "nutrition": 4,
+        "saturation": 2.4
+      },
+      "minecraft:consumable": {}
+    }
   }
 }

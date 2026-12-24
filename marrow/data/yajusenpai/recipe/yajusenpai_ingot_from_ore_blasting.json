@@ -2,12 +2,8 @@
   "type": "minecraft:blasting",
   "category": "misc",
   "ingredient": [
-    {
-      "item": "yajusenpai:yajusenpai_ore"
-    },
-    {
-      "item": "yajusenpai:deepslate_yajusenpai_ore"
-    }
+    "yajusenpai:yajusenpai_ore",
+    "yajusenpai:deepslate_yajusenpai_ore"
   ],
   "result": {
     "id": "yajusenpai:yajusenpai_ingot",

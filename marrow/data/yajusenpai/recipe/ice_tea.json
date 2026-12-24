@@ -6,12 +6,8 @@
     " B "
   ],
   "key": {
-    "W": {
-      "item": "minecraft:wheat"
-    },
-    "B": {
-      "item": "minecraft:glass_bottle"
-    }
+    "W": "minecraft:wheat",
+    "B": "minecraft:glass_bottle"
   },
   "result": {
     "id": "yajusenpai:ice_tea",
@@ -20,14 +16,19 @@
       "minecraft:food": {
         "nutrition": 6,
         "saturation": 14.4,
-        "can_always_eat": true,
-        "effects": [
+        "can_always_eat": true
+      },
+      "minecraft:consumable": {
+        "on_consume_effects": [
           {
-            "effect": {
-              "id": "minecraft:slowness",
-              "duration": 200,
-              "amplifier": 0
-            },
+            "type": "minecraft:apply_effects",
+            "effects": [
+              {
+                "id": "minecraft:slowness",
+                "duration": 200,
+                "amplifier": 0
+              }
+            ],
             "probability": 1
           }
         ]

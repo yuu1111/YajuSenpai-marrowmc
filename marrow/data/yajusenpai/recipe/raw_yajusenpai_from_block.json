@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "yajusenpai:raw_yajusenpai_block"
-    }
+    "yajusenpai:raw_yajusenpai_block"
   ],
   "result": {
     "id": "yajusenpai:raw_yajusenpai",

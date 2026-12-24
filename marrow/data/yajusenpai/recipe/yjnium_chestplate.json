@@ -7,12 +7,36 @@
     "III"
   ],
   "key": {
-    "I": {
-      "item": "yajusenpai:yjnium_ingot"
-    }
+    "I": "yajusenpai:yjnium_ingot"
   },
   "result": {
     "id": "yajusenpai:yjnium_chestplate",
-    "count": 1
+    "count": 1,
+    "components": {
+      "minecraft:equippable": {
+        "slot": "chest",
+        "equip_sound": "minecraft:item.armor.equip_iron",
+        "asset_id": "minecraft:iron"
+      },
+      "minecraft:attribute_modifiers": [
+        {
+          "type": "minecraft:armor",
+          "id": "yajusenpai:yjnium_chestplate",
+          "amount": 10,
+          "operation": "add_value",
+          "slot": "chest"
+        },
+        {
+          "type": "minecraft:armor_toughness",
+          "id": "yajusenpai:yjnium_chestplate",
+          "amount": 1.4,
+          "operation": "add_value",
+          "slot": "chest"
+        }
+      ],
+      "minecraft:enchantable": {
+        "value": 9
+      }
+    }
   }
 }

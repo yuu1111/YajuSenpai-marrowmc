@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "yajusenpai:yjnium_ingot"
-    }
+    "yajusenpai:yjnium_ingot"
   ],
   "result": {
     "id": "yajusenpai:yjnium_nugget",

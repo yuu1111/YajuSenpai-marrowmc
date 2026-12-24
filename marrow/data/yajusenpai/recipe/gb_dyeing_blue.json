@@ -7,12 +7,8 @@
     "BBB"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:green_dye"
-    },
-    "B": {
-      "item": "yajusenpai:bb"
-    }
+    "A": "minecraft:green_dye",
+    "B": "yajusenpai:bb"
   },
   "result": {
     "id": "yajusenpai:gb",

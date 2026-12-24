@@ -3,7 +3,7 @@ namespace yajusenpai
 priv const MEDIKARA_ID: str = "medikara_senpai_block"
 priv const MEDIKARA_SOUND: str = "yajusenpai:medikara.all"
 
-priv fn register_medikara(mut definitions: YajuContent) {
+priv fn register_medikara(mut definitions: content.ContentPackBuilder) {
     add_yaju_block_item(mut definitions, MEDIKARA_ID, content.BlockDef {
         id_hash: 0u64
         name_off: 0u32
